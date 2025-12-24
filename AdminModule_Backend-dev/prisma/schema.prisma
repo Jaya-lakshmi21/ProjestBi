@@ -1,0 +1,750 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUsers {
+  id                  Int                 @id @default(autoincrement())
+  username            String              @unique
+  email               String              @unique
+  password            String
+  firstName           String
+  lastName            String
+  phone               String?
+  profileImage        String?
+  isActive            Boolean             @default(true)
+  isLocked            Boolean             @default(false)
+  lastLoginAt         DateTime?
+  passwordChangedAt   DateTime?
+  failedLoginAttempts Int                 @default(0)
+  lockoutUntil        DateTime?
+  role                UserRole            @default(VIEWER)
+  permissions         String[]            @default([])
+  organizationId      Int?
+  createdAt           DateTime            @default(now())
+  updatedAt           DateTime            @updatedAt
+  createdBy           Int?
+  updatedBy           Int?
+  deletedAt           DateTime?
+  activityLogs        AdminActivityLogs[]
+  loginHistory        AdminLoginHistory[]
+  userSessions        AdminUserSessions[]
+  organization        Organizations?      @relation(fields: [organizationId], references: [id])
+  apiKeys             ApiKeys[]
+  appAuditLogs        AppAuditLogs[]
+  createdApps         GeneratedApps[]     @relation("AppCreator")
+  managedApps         GeneratedApps[]     @relation("AppManager")
+  integrations        Integrations[]
+  assignedTickets     SupportTickets[]    @relation("TicketAssignee")
+  createdTickets      SupportTickets[]    @relation("TicketCreator")
+  ticketComments      TicketComments[]
+  ticketHistory       TicketHistory[]
+  userRoles           UserRoles[]
+
+  @@map("admin_users")
+}
+
+model Organizations {
+  id           Int              @id @default(autoincrement())
+  name         String
+  type         OrganizationType
+  description  String?
+  website      String?
+  logo         String?
+  email        String?
+  phone        String?
+  address      String?
+  city         String?
+  state        String?
+  country      String?
+  postalCode   String?
+  isActive     Boolean          @default(true)
+  settings     Json?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  users        AdminUsers[]
+  apiKeys      ApiKeys[]
+  apps         GeneratedApps[]
+  integrations Integrations[]
+
+  @@map("organizations")
+}
+
+model Roles {
+  id          Int               @id @default(autoincrement())
+  name        String            @unique
+  description String?
+  isActive    Boolean           @default(true)
+  isSystem    Boolean           @default(false)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  permissions RolePermissions[]
+  users       UserRoles[]
+
+  @@map("roles")
+}
+
+model Permissions {
+  id          Int               @id @default(autoincrement())
+  name        String            @unique
+  description String?
+  resource    String
+  action      String
+  isActive    Boolean           @default(true)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  roles       RolePermissions[]
+
+  @@map("permissions")
+}
+
+model RolePermissions {
+  id           Int         @id @default(autoincrement())
+  roleId       Int
+  permissionId Int
+  permission   Permissions @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+  role         Roles       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+model UserRoles {
+  id     Int        @id @default(autoincrement())
+  userId Int
+  roleId Int
+  role   Roles      @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  user   AdminUsers @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, roleId])
+  @@map("user_roles")
+}
+
+model AdminUserSessions {
+  id        Int        @id @default(autoincrement())
+  userId    Int
+  sessionId String     @unique
+  ipAddress String?
+  userAgent String?
+  isActive  Boolean    @default(true)
+  expiresAt DateTime
+  createdAt DateTime   @default(now())
+  user      AdminUsers @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("admin_user_sessions")
+}
+
+model AdminLoginHistory {
+  id            Int        @id @default(autoincrement())
+  userId        Int
+  ipAddress     String?
+  userAgent     String?
+  success       Boolean
+  failureReason String?
+  createdAt     DateTime   @default(now())
+  user          AdminUsers @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("admin_login_history")
+}
+
+model AdminActivityLogs {
+  id         Int        @id @default(autoincrement())
+  userId     Int
+  action     String
+  resource   String?
+  resourceId Int?
+  details    Json?
+  ipAddress  String?
+  createdAt  DateTime   @default(now())
+  user       AdminUsers @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("admin_activity_logs")
+}
+
+model GeneratedApps {
+  id                   Int                    @id @default(autoincrement())
+  name                 String                 @unique
+  subdomain            String                 @unique
+  description          String?
+  status               AppStatus              @default(DRAFT)
+  deploymentStatus     AppDeploymentStatus    @default(NOT_DEPLOYED)
+  isPublished          Boolean                @default(false)
+  publishedAt          DateTime?
+  category             AppCategory
+  projectType          ProjectType
+  ownershipType        OwnershipType
+  addressLine          String?
+  country              String
+  state                String
+  city                 String?
+  timezone             String                 @default("UTC")
+  currency             String                 @default("USD")
+  enableDarkMode       Boolean                @default(false)
+  enableMultiLanguage  Boolean                @default(false)
+  billingMode          BillingMode?
+  meteringTypes        MeteringType[]
+  tariffPlans          String[]
+  createdById          Int
+  managedById          Int?
+  organizationId       Int?
+  createdAt            DateTime               @default(now())
+  updatedAt            DateTime               @updatedAt
+  deletedAt            DateTime?
+  db_name              String?
+  folder_path          String?
+  process_name         String?                @db.VarChar(100)
+  metrics_api_url      String?
+  metrics_api_key      String?
+  appAdminSettings     AppAdminSettings?
+  appAuditLogs         AppAuditLogs[]
+  appBranding          AppBrandingSettings?
+  customColors         AppCustomColors[]
+  appDeployments       AppDeployments[]
+  appModules           AppEnabledModules[]
+  appNotifications     AppNotifications[]
+  appFiles             AppUploadedFiles[]
+  createdBy            AdminUsers             @relation("AppCreator", fields: [createdById], references: [id])
+  managedBy            AdminUsers?            @relation("AppManager", fields: [managedById], references: [id])
+  organization         Organizations?         @relation(fields: [organizationId], references: [id])
+  integrations         Integrations[]
+  sub_app_version_pins sub_app_version_pins[]
+  appTickets           SupportTickets[]
+
+  @@map("generated_apps")
+}
+
+model AppBrandingSettings {
+  id             Int           @id @default(autoincrement())
+  appId          Int           @unique
+  companyName    String
+  companyWebsite String?
+  appDescription String?
+  contactEmail   String
+  contactPhone   String
+  appLogo        String?
+  appFavicon     String?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  app            GeneratedApps @relation(fields: [appId], references: [id], onDelete: Cascade)
+
+  @@map("app_branding_settings")
+}
+
+model AppCustomColors {
+  id         Int           @id @default(autoincrement())
+  appId      Int
+  colorKey   String
+  colorValue String
+  colorName  String?
+  isActive   Boolean       @default(true)
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+  app        GeneratedApps @relation(fields: [appId], references: [id], onDelete: Cascade)
+
+  @@unique([appId, colorKey])
+  @@map("app_custom_colors")
+}
+
+model AppAdminSettings {
+  id               Int           @id @default(autoincrement())
+  appId            Int           @unique
+  firstName        String
+  lastName         String
+  email            String
+  phone            String?
+  username         String?
+  password         String?
+  role             UserRole      @default(ADMIN)
+  department       String?
+  address          String?
+  sendWelcomeEmail Boolean       @default(true)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  app              GeneratedApps @relation(fields: [appId], references: [id], onDelete: Cascade)
+
+  @@map("app_admin_settings")
+}
+
+model AppEnabledModules {
+  id         Int           @id @default(autoincrement())
+  appId      Int
+  moduleKey  String
+  moduleName String
+  isEnabled  Boolean       @default(true)
+  config     Json?
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+  app        GeneratedApps @relation(fields: [appId], references: [id], onDelete: Cascade)
+
+  @@unique([appId, moduleKey])
+  @@map("app_enabled_modules")
+}
+
+model AppUploadedFiles {
+  id           Int           @id @default(autoincrement())
+  appId        Int
+  fileName     String
+  originalName String
+  fileType     FileType
+  filePath     String
+  fileSize     Int
+  mimeType     String
+  isPublic     Boolean       @default(false)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  app          GeneratedApps @relation(fields: [appId], references: [id], onDelete: Cascade)
+
+  @@map("app_uploaded_files")
+}
+
+model AppNotifications {
+  id        Int              @id @default(autoincrement())
+  appId     Int
+  type      NotificationType
+  title     String
+  message   String
+  isRead    Boolean          @default(false)
+  readAt    DateTime?
+  createdAt DateTime         @default(now())
+  app       GeneratedApps    @relation(fields: [appId], references: [id], onDelete: Cascade)
+
+  @@map("app_notifications")
+}
+
+model AppAuditLogs {
+  id         Int           @id @default(autoincrement())
+  appId      Int
+  userId     Int?
+  action     AuditAction
+  resource   String?
+  resourceId Int?
+  details    Json?
+  ipAddress  String?
+  createdAt  DateTime      @default(now())
+  app        GeneratedApps @relation(fields: [appId], references: [id], onDelete: Cascade)
+  user       AdminUsers?   @relation(fields: [userId], references: [id])
+
+  @@map("app_audit_logs")
+}
+
+model AppDeployments {
+  id            Int                 @id @default(autoincrement())
+  appId         Int
+  version       String
+  status        AppDeploymentStatus
+  environment   String              @default("production")
+  deploymentUrl String?
+  buildLogs     String?
+  errorMessage  String?
+  deployedAt    DateTime?
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+  app           GeneratedApps       @relation(fields: [appId], references: [id], onDelete: Cascade)
+
+  @@map("app_deployments")
+}
+
+model SystemConfiguration {
+  id          Int      @id @default(autoincrement())
+  key         String   @unique
+  value       String
+  description String?
+  isPublic    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("system_configuration")
+}
+
+model AppTemplates {
+  id          Int         @id @default(autoincrement())
+  name        String      @unique
+  description String?
+  category    AppCategory
+  modules     String[]
+  config      Json?
+  isActive    Boolean     @default(true)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@map("app_templates")
+}
+
+model InfrastructureSettings {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  type      String
+  config    Json
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("infrastructure_settings")
+}
+
+model ApiKeys {
+  id             Int            @id @default(autoincrement())
+  name           String
+  key            String         @unique
+  secret         String?
+  status         ApiKeyStatus   @default(ACTIVE)
+  permissions    String[]
+  allowedIps     String[]
+  rateLimit      Int?
+  userId         Int?
+  organizationId Int?
+  lastUsedAt     DateTime?
+  expiresAt      DateTime?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  organization   Organizations? @relation(fields: [organizationId], references: [id])
+  user           AdminUsers?    @relation(fields: [userId], references: [id])
+
+  @@map("api_keys")
+}
+
+model Integrations {
+  id             Int               @id @default(autoincrement())
+  name           String
+  type           IntegrationType
+  status         IntegrationStatus @default(INACTIVE)
+  config         Json?
+  credentials    Json?
+  webhookUrl     String?
+  appId          Int?
+  organizationId Int?
+  userId         Int?
+  lastSyncAt     DateTime?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  app            GeneratedApps?    @relation(fields: [appId], references: [id])
+  organization   Organizations?    @relation(fields: [organizationId], references: [id])
+  user           AdminUsers?       @relation(fields: [userId], references: [id])
+
+  @@map("integrations")
+}
+
+model SupportTickets {
+  id            Int                 @id @default(autoincrement())
+  ticketNumber  String              @unique
+  title         String
+  description   String
+  type          TicketType
+  category      TicketCategory
+  priority      TicketPriority      @default(MEDIUM)
+  status        TicketStatus        @default(OPEN)
+  appId         Int?
+  createdById   Int
+  assignedToId  Int?
+  customerName  String?
+  customerEmail String?
+  customerPhone String?
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+  assignedAt    DateTime?
+  resolvedAt    DateTime?
+  closedAt      DateTime?
+  tags          String[]
+  app           GeneratedApps?      @relation(fields: [appId], references: [id])
+  assignedTo    AdminUsers?         @relation("TicketAssignee", fields: [assignedToId], references: [id])
+  createdBy     AdminUsers          @relation("TicketCreator", fields: [createdById], references: [id])
+  attachments   TicketAttachments[]
+  comments      TicketComments[]
+  history       TicketHistory[]
+
+  @@map("support_tickets")
+}
+
+model TicketAttachments {
+  id           Int            @id @default(autoincrement())
+  ticketId     Int
+  fileName     String
+  originalName String
+  filePath     String
+  fileSize     Int
+  mimeType     String
+  uploadedAt   DateTime       @default(now())
+  ticket       SupportTickets @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  @@map("ticket_attachments")
+}
+
+model TicketComments {
+  id         Int            @id @default(autoincrement())
+  ticketId   Int
+  userId     Int
+  comment    String
+  isInternal Boolean        @default(false)
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+  ticket     SupportTickets @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  user       AdminUsers     @relation(fields: [userId], references: [id])
+
+  @@map("ticket_comments")
+}
+
+model TicketHistory {
+  id        Int            @id @default(autoincrement())
+  ticketId  Int
+  userId    Int?
+  action    String
+  oldValue  String?
+  newValue  String?
+  details   Json?
+  createdAt DateTime       @default(now())
+  ticket    SupportTickets @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  user      AdminUsers?    @relation(fields: [userId], references: [id])
+
+  @@map("ticket_history")
+}
+
+model ProjectConfig {
+  id     Int   @id @default(autoincrement())
+  values Json?
+
+  @@map("project_config")
+}
+
+model configs {
+  id           Int      @id @default(autoincrement())
+  config_key   String   @db.VarChar(255)
+  config_value String
+  tenant_id    String?  @db.VarChar(255)
+  version      Int      @default(1)
+  is_active    Boolean  @default(true)
+  metadata     Json?
+  created_at   DateTime @default(now()) @db.Timestamptz(6)
+  updated_at   DateTime @default(now()) @db.Timestamptz(6)
+  created_by   Int?
+  updated_by   Int?
+
+  @@unique([config_key, tenant_id], map: "unique_config_key_tenant")
+  @@index([config_key], map: "idx_configs_config_key")
+  @@index([created_at], map: "idx_configs_created_at")
+  @@index([is_active], map: "idx_configs_is_active")
+  @@index([tenant_id], map: "idx_configs_tenant_id")
+}
+
+model version_logs {
+  id             BigInt    @id @default(autoincrement())
+  component_name String    @db.VarChar(255)
+  action         String    @db.VarChar(100)
+  version_number String?   @db.VarChar(50)
+  details        String?
+  performed_by   String?   @db.VarChar(255)
+  performed_at   DateTime? @default(now()) @db.Timestamptz(6)
+}
+
+model versions {
+  id               BigInt    @id @default(autoincrement())
+  component_name   String    @db.VarChar(255)
+  version_number   String    @db.VarChar(50)
+  source_code      String
+  changelog        String?
+  created_at       DateTime? @default(now()) @db.Timestamptz(6)
+  created_by       String?   @db.VarChar(255)
+  is_active        Boolean?  @default(true)
+  parent_version   String?   @db.VarChar(50)
+  hash             String    @db.Char(64)
+  rollback_allowed Boolean?  @default(true)
+}
+
+model MonitoringIncident {
+  id        Int       @id @default(autoincrement())
+  projectId String
+  status    String
+  reason    String
+  startedAt DateTime
+  endedAt   DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@map("monitoring_incidents")
+}
+
+model sub_app_version_pins {
+  id             BigInt         @id @default(autoincrement())
+  app_id         Int?
+  sub_app_id     String?        @db.VarChar(255)
+  component_name String         @db.VarChar(255)
+  version_number String         @db.VarChar(50)
+  pinned_at      DateTime?      @default(now()) @db.Timestamptz(6)
+  pinned_by      String?        @db.VarChar(255)
+  notes          String?
+  generated_apps GeneratedApps? @relation(fields: [app_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_sub_app_version_pins_app_id")
+
+  @@unique([app_id, component_name], map: "uq_sub_app_version_pins_app_component")
+  @@unique([sub_app_id, component_name], map: "uq_sub_app_version_pins_subapp_component")
+}
+
+enum AppStatus {
+  DRAFT
+  ACTIVE
+  INACTIVE
+  ARCHIVED
+  SUSPENDED
+}
+
+enum AppDeploymentStatus {
+  NOT_DEPLOYED
+  DEPLOYING
+  DEPLOYED
+  FAILED
+  UPDATING
+}
+
+enum AppCategory {
+  UTILITY_MANAGEMENT
+  BILLING_SYSTEM
+  CUSTOMER_PORTAL
+  ADMIN_PANEL
+  REPORTING_SYSTEM
+  ANALYTICS_PLATFORM
+  INTEGRATION_SERVICE
+  CUSTOM
+}
+
+enum ProjectType {
+  NEW_PROJECT
+  MIGRATION
+  UPGRADE
+  CUSTOMIZATION
+}
+
+enum OwnershipType {
+  PRIVATE
+  PUBLIC
+  GOVERNMENT
+  CORPORATE
+}
+
+enum BillingMode {
+  PREPAID
+  POSTPAID
+  HYBRID
+}
+
+enum MeteringType {
+  ELECTRICITY
+  WATER
+  GAS
+  SOLAR
+  WIND
+  HYDRO
+  THERMAL
+  SMART_METER
+}
+
+enum UserRole {
+  SUPER_ADMIN
+  ADMIN
+  MANAGER
+  OPERATOR
+  VIEWER
+  CUSTOM
+}
+
+enum NotificationType {
+  EMAIL
+  SMS
+  PUSH
+  IN_APP
+}
+
+enum FileType {
+  LOGO
+  FAVICON
+  BANNER
+  DOCUMENT
+  CERTIFICATE
+  OTHER
+}
+
+enum AuditAction {
+  CREATE
+  UPDATE
+  DELETE
+  PUBLISH
+  UNPUBLISH
+  DEPLOY
+  SUSPEND
+  ACTIVATE
+}
+
+enum TicketStatus {
+  OPEN
+  ASSIGNED
+  IN_PROGRESS
+  PENDING_CUSTOMER
+  RESOLVED
+  CLOSED
+  CANCELLED
+}
+
+enum TicketPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+  CRITICAL
+}
+
+enum TicketType {
+  BUG_REPORT
+  FEATURE_REQUEST
+  TECHNICAL_ISSUE
+  BILLING_ISSUE
+  GENERAL_INQUIRY
+  COMPLAINT
+  SUGGESTION
+  OTHER
+}
+
+enum TicketCategory {
+  APP_MANAGEMENT
+  USER_ACCESS
+  BILLING_PAYMENT
+  TECHNICAL_SUPPORT
+  FEATURE_REQUEST
+  BUG_REPORT
+  GENERAL
+}
+
+enum OrganizationType {
+  COMPANY
+  GOVERNMENT
+  NON_PROFIT
+  EDUCATIONAL
+  HEALTHCARE
+  FINANCIAL
+  OTHER
+}
+
+enum ApiKeyStatus {
+  ACTIVE
+  INACTIVE
+  EXPIRED
+  REVOKED
+}
+
+enum IntegrationType {
+  PAYMENT_GATEWAY
+  EMAIL_SERVICE
+  SMS_SERVICE
+  ANALYTICS
+  CRM
+  ERP
+  CUSTOM
+}
+
+enum IntegrationStatus {
+  ACTIVE
+  INACTIVE
+  CONFIGURING
+  ERROR
+  MAINTENANCE
+}

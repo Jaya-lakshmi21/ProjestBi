@@ -1,0 +1,55 @@
+{
+  "name": "gmr-ht-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "nodemon server.js",
+    "dev": "nodemon server.js",
+    "test": "node test-api.js",
+    "setup": "node setup.js",
+    "seed": "node prisma/seed.js",
+    "db:seed": "node prisma/seed.js",
+    "prisma:generate": "npx prisma generate",
+    "prisma:migrate": "npx prisma migrate dev",
+    "prisma:push": "npx prisma db push"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.12.0",
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "cron": "^4.3.3",
+    "crypto": "^1.0.1",
+    "dotenv": "^16.6.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^8.2.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.1",
+    "msg91": "^2.2.8",
+    "multer": "^2.0.2",
+    "node-fetch": "^3.3.0",
+    "nodemailer": "^6.9.0",
+    "razorpay": "^2.9.6",
+    "redis": "^4.6.10",
+    "socket.io": "^4.7.0",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
+    "uuid": "^13.0.0",
+    "winston": "^3.18.3",
+    "xlsx": "^0.18.5",
+    "zod": "^4.0.5"
+  },
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "^11.12.0",
+    "axios": "^1.13.0",
+    "nodemon": "^3.0.0",
+    "prisma": "^5.12.0",
+    "prisma-erd-generator": "^2.1.0",
+    "puppeteer": "^23.11.1"
+  }
+}

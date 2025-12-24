@@ -1,0 +1,18 @@
+.custom-scroll-transparent {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.custom-scroll-transparent::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scroll-transparent::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scroll-transparent::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border-radius: 9999px;
+}
+

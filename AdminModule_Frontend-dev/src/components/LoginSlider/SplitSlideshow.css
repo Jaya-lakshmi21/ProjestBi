@@ -1,0 +1,425 @@
+/* ========================================================================
+   SPLIT SLIDESHOW - PERFECT 50/50 ALIGNMENT
+   Container-aware implementation for SubLogin integration
+   ======================================================================== */
+
+/* Main Container - Adapts to parent (NOT viewport) */
+.split-slideshow {
+  position: relative;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 500px;
+  overflow: hidden;
+  background: #110101;
+}
+
+/* Base Slideshow - Full container size */
+.slideshow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden;
+}
+
+/* LEFT Slideshow - Exactly 50% width, positioned at left */
+.slideshow-left {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0; /* Start at left edge */
+  width: 50% !important;
+  height: 100% !important;
+  z-index: 2;
+  overflow: hidden;
+}
+
+/* RIGHT Slideshow - Exactly 50% width, positioned at right */
+.slideshow-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%; /* Start at 50% (middle) */
+  width: 50% !important;
+  height: 100% !important;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Slider Container - DOUBLE width to create split effect */
+.slideshow .slider {
+  width: 200%; /* 2x parent width */
+  height: 100% !important;
+  min-height: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+/* Left slider positioned to show LEFT HALF of content */
+.slideshow-left .slider {
+  left: 0; /* Shows pixels 0-50% */
+  position: absolute;
+  height: 100% !important;
+}
+
+/* Right slider positioned to show RIGHT HALF of content */
+.slideshow-right .slider {
+  left: -100%; /* Offset to show right half */
+  position: absolute;
+  height: 100% !important;
+}
+
+/* Slick Carousel - Remove defaults, ensure full height */
+.slideshow .slider * {
+  outline: none;
+  box-sizing: border-box;
+}
+
+/* Slick elements - Force full height cascade with !important */
+.slideshow .slider .slick-slider {
+  height: 100% !important;
+  min-height: 100%;
+}
+
+.slideshow .slider .slick-list {
+  height: 100% !important;
+  min-height: 100%;
+  overflow: hidden !important;
+}
+
+.slideshow .slider .slick-track {
+  height: 100% !important;
+  min-height: 100%;
+  display: flex !important;
+  flex-direction: column;
+}
+
+.slideshow .slider .slick-slide {
+  height: 100% !important;
+  min-height: 100%;
+  display: block !important;
+  float: none !important;
+}
+
+.slideshow .slider .slick-slide > div {
+  height: 100% !important;
+  min-height: 100%;
+  width: 100%;
+  display: flex;
+}
+
+/* Slide Items - Full container coverage */
+.slideshow .slider .item {
+  height: 100% !important;
+  min-height: 100%;
+  width: 100% !important;
+  position: relative;
+  overflow: hidden;
+  border: none;
+  display: block !important;
+}
+
+.slideshow .slider .item .text {
+  display: none;
+}
+
+/* Images - Perfect fit with proper scaling - CRITICAL HEIGHT FIX */
+.slideshow .slider .item img {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100%;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0;
+  bottom: 0;
+  object-fit: cover !important;
+  object-position: center !important;
+  display: block !important;
+  max-width: none;
+  max-height: none;
+}
+
+/* ========================================================================
+   LOADING SPINNER - Modern animated loader
+   ======================================================================== */
+
+.split-slideshow-loader {
+  position: relative;
+  width: 5rem;
+  height: 5rem;
+}
+
+.loader-ring {
+  position: absolute;
+  border: 0.25rem solid transparent;
+  border-top-color: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  animation: spin 1.5s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+
+.loader-ring:nth-child(1) {
+  width: 5rem;
+  height: 5rem;
+  border-width: 0.25rem;
+  animation-delay: -0.45s;
+}
+
+.loader-ring:nth-child(2) {
+  width: 4rem;
+  height: 4rem;
+  border-width: 0.25rem;
+  top: 0.5rem;
+  left: 0.5rem;
+  animation-delay: -0.3s;
+  border-top-color: rgba(255, 255, 255, 0.7);
+}
+
+.loader-ring:nth-child(3) {
+  width: 3rem;
+  height: 3rem;
+  border-width: 0.25rem;
+  top: 1rem;
+  left: 1rem;
+  animation-delay: -0.15s;
+  border-top-color: rgba(255, 255, 255, 0.5);
+}
+
+.loader-ring:nth-child(4) {
+  width: 2rem;
+  height: 2rem;
+  border-width: 0.25rem;
+  top: 1.5rem;
+  left: 1.5rem;
+  animation-delay: 0s;
+  border-top-color: rgba(255, 255, 255, 0.3);
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========================================================================
+   CUSTOM NAVIGATION DOTS - Positioned outside overflow:hidden containers
+   ======================================================================== */
+
+/* Wrapper ensures proper positioning context */
+.split-slideshow-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Dots Container - Plain, no background */
+.split-slideshow-dots {
+  position: absolute;
+  z-index: 1000;
+  top: 50%;
+  right: 1.875rem;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.0625rem;
+  pointer-events: auto;
+}
+
+/* Individual Dot Button */
+.split-dot {
+  position: relative;
+  width: 2.5rem;
+  height: 1.125rem;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  outline: none;
+}
+
+/* Dot indicator (horizontal line) - Plain style */
+.split-dot::before {
+  content: '';
+  display: block;
+  width: 1.25rem;
+  height: 0.15625rem;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 0.125rem;
+  transition:
+    width 0.3s ease,
+    background 0.3s ease;
+}
+
+/* Active Dot - Increased width only (no zoom) */
+.split-dot-active::before {
+  width: 2.5rem;
+  background: rgba(255, 255, 255, 1);
+}
+
+/* Hover State - Slight brightness increase only */
+.split-dot:hover::before {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.split-dot-active:hover::before {
+  background: rgba(255, 255, 255, 1);
+}
+
+/* Focus State (Accessibility) */
+.split-dot:focus-visible {
+  outline: 0.125rem solid rgba(255, 255, 255, 0.6);
+  outline-offset: 0.25rem;
+  border-radius: 0.25rem;
+}
+
+/* ========================================================================
+   RESPONSIVE DOTS - Optimized for all screen sizes
+   ======================================================================== */
+
+/* Large Tablets and Small Desktops (≤1200px) */
+@media (max-width: 75rem) {
+  .split-slideshow-dots {
+    right: 1.5rem;
+    gap: 0.5625rem;
+  }
+
+  .split-dot {
+    width: 2.375rem;
+    height: 1.0625rem;
+  }
+
+  .split-dot::before {
+    width: 1.1875rem;
+  }
+
+  .split-dot-active::before {
+    width: 2.375rem;
+  }
+}
+
+/* Tablets (≤768px) */
+@media (max-width: 48rem) {
+  .split-slideshow-dots {
+    right: 1.25rem;
+    gap: 0.5rem;
+  }
+
+  .split-dot {
+    width: 2.125rem;
+    height: 1rem;
+  }
+
+  .split-dot::before {
+    width: 1.125rem;
+    height: 0.125rem;
+  }
+
+  .split-dot-active::before {
+    width: 2.125rem;
+  }
+}
+
+/* Mobile Phones (≤480px) */
+@media (max-width: 30rem) {
+  .split-slideshow-dots {
+    right: 1rem;
+    gap: 0.4375rem;
+  }
+
+  .split-dot {
+    width: 1.875rem;
+    height: 0.875rem;
+  }
+
+  .split-dot::before {
+    width: 1rem;
+    height: 0.125rem;
+  }
+
+  .split-dot-active::before {
+    width: 1.875rem;
+  }
+}
+
+/* Extra Small Devices (≤360px) */
+@media (max-width: 22.5rem) {
+  .split-slideshow-dots {
+    right: 0.75rem;
+    gap: 0.375rem;
+  }
+
+  .split-dot {
+    width: 1.625rem;
+    height: 0.75rem;
+  }
+
+  .split-dot::before {
+    width: 0.875rem;
+    height: 0.125rem;
+  }
+
+  .split-dot-active::before {
+    width: 1.625rem;
+  }
+}
+
+/* Text Overlay - REMOVED (no longer needed) */
+
+/* Ensure proper stacking and no gaps */
+.slideshow-left,
+.slideshow-right {
+  margin: 0;
+  padding: 0;
+}
+
+/* Fix for Squircle wrapper compatibility */
+.split-slideshow > * {
+  box-sizing: border-box;
+}
+
+/* ========================================================================
+   FINAL OVERRIDES - Force height even if Slick adds inline styles
+   ======================================================================== */
+
+/* Override any inline height styles Slick might add */
+.slideshow .slider .slick-slide[style*='height'] {
+  height: 100% !important;
+}
+
+.slideshow .slider .slick-vertical .slick-slide {
+  border: none !important;
+  height: 100% !important;
+}
+
+/* Ensure slick-initialized state doesn't break heights */
+.slideshow .slider .slick-initialized .slick-slide {
+  display: block !important;
+  height: 100% !important;
+}
+
+/* Force proper vertical centering in items */
+.slideshow .slider .slick-slide .item {
+  min-height: 100%;
+}
+
+/* Prevent any max-height restrictions */
+.slideshow .slider,
+.slideshow .slider .slick-slider,
+.slideshow .slider .slick-list,
+.slideshow .slider .slick-track,
+.slideshow .slider .slick-slide,
+.slideshow .slider .item,
+.slideshow .slider .item img {
+  max-height: none !important;
+}

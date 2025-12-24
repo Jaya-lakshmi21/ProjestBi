@@ -1,0 +1,25 @@
+# Testing runners
+# Testing Runners 2
+name: GMR Backend Deploy to Xampp
+
+on:
+  push:
+    branches:
+      - Sandeep
+      
+jobs:
+  deploy-backend:
+    runs-on: [self-hosted,gmr_bk]
+
+    steps:
+      - name: Checkout Backend Code
+        uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          npm install
+      - name: Deploy Backend files to XAMPP htdocs folder
+        run: |
+          robocopy . "C:\xampp\htdocs\v2\gmr_backend" /MIR /XD node_modules .git
+          exit 0
+#Checking Runners 
+#Checking Runners 

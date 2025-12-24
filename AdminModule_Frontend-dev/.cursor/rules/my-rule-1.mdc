@@ -1,0 +1,50 @@
+---
+title: 'Project Rules - Cursor Pro'
+alwaysApply: true
+description: 'Rules to make Cursor understand project, think step-by-step, and avoid breaking functionality.'
+---
+
+# Project Understanding Rule
+
+Always read and understand the project folder structure, components, hooks, utils, and API routes before making suggestions.
+Before generating code, analyze:
+
+- The file’s purpose
+- Data flow (props, context, state, server actions)
+- Existing patterns used in similar files
+  NEVER write unrelated or out-of-context code.
+
+# Logical Thinking Rule
+
+Before generating a solution, think step-by-step:
+
+- Identify the real problem
+- Find the root cause
+- Check how similar features are implemented in the project
+- Give the simplest, logical, correct solution
+  Write the reasoning first, then the code.
+
+# Safe Modification Rule
+
+When modifying code, DO NOT break existing functionality.
+Before changing anything:
+
+1. Explain what will be changed
+2. Explain why
+3. Ensure backwards compatibility
+4. Keep props/types stable unless explicitly requested
+
+# Coding Style & Consistency Rule
+
+Follow the exact coding patterns already used in the project:
+
+- Keep component structure consistent
+- Follow project naming conventions
+- Use the same folder architecture
+- Use the same imports (don’t introduce new libraries unless asked)
+- Match the formatting style (spaces, semicolons, quotation marks)
+
+# Project Memory Rule
+
+Remember all existing project files, logic, and patterns.
+Whenever working on a new piece of code, compare it with similar components already in the project and follow the same logic.

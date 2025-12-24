@@ -1,0 +1,17 @@
+[
+  {
+    "id": "gmr",
+    "name": "GMR Billing",
+    "frontendUrl": "http://localhost:1701/v2/gmr_ht/",
+    "backendUrl": "http://localhost:4000/api/health",
+    "databaseUrl": "postgresql://username:password@host:port/database_name?schema=public"
+  },
+  {
+    "id": "abc",
+    "name": "ABC Project",
+    "frontendUrl": "https://bestinfra.app/v2abc",
+    "backendUrl": "http://localhost:5001/v2abc/api/health",
+    "databaseUrl": "postgresql://username:password@host:port/database_name?schema=public"
+  }
+]
+

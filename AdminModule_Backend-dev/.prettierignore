@@ -1,0 +1,10 @@
+node_modules/
+dist/
+build/
+coverage/
+prisma/generated/
+generated-apps/
+*.log
+.env*
+package-lock.json
+yarn.lock

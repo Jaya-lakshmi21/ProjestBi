@@ -1,0 +1,818 @@
+@import 'tailwindcss';
+
+/* Override unwanted default styles from Tailwind's reset */
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  /* Remove default border styles */
+  /* border-color:var(--color-primary-border); */
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/Manrope/Manrope-ExtraLight.woff2') format('woff2');
+  font-weight: 200;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/Manrope/Manrope-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/Manrope/Manrope-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/Manrope/Manrope-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/Manrope/Manrope-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/Manrope/Manrope-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/Manrope/Manrope-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+}
+
+* {
+  font-family: 'Manrope', sans-serif !important;
+}
+
+body {
+  font-family: 'Manrope', sans-serif !important;
+}
+
+@theme {
+  /* new added colors */
+  --color-border: rgba(233, 239, 255, 1);
+  --color-dark-border: rgba(9, 27, 59, 1);
+  --color-background-secondary: rgba(245, 248, 252, 1);
+  --color-brand-blue: rgba(22, 59, 124, 1);
+  --color-grey: rgba(126, 126, 126, 1); /* #7e7e7e */
+  --color-accent: rgba(71, 97, 137, 1);
+  --color-icon-hover: brightness(0) saturate(100%) invert(15%) sepia(80%) saturate(1705%)
+    hue-rotate(190deg) brightness(90%) contrast(105%);
+
+  --color-text-primary: rgba(38, 38, 38, 1);
+  --color-text-secondary: rgba(126, 126, 126, 1);
+  --color-text-tertiary: rgba(71, 97, 137, 1);
+  --color-text-quaternary: rgba(9, 27, 59, 1);
+
+  /*  Primary Colors  */
+  --color-primary: rgba(22, 59, 124, 1); /* #163b7c  (blue)*/
+  --color-primary-dark: rgba(4, 19, 40, 1);
+  --color-primary-light: rgba(0, 92, 142, 1);
+  --color-primary-bg: rgba(239, 239, 239, 1);
+  --color-primary-deep: rgba(32, 45, 89, 1);
+  --color-primary-deep-light: rgba(32, 45, 89, 0.05);
+  --color-primary-bg-light: rgba(220, 231, 236, 1);
+  --color-primary-lightest: rgba(245, 248, 252, 1);
+  --color-primary-dark-light: rgba(6, 21, 45, 1);
+
+  /* Secondary Colors / Success Colors */
+  --color-secondary: rgba(85, 181, 108, 1);
+  /* #55b56c  (green)*/
+  --color-secondary-light: rgba(187, 225, 196, 1);
+  /* #bbe1c4  (green)*/
+  --color-positive: rgba(2, 148, 71, 1);
+  /* #029447  (green)*/
+
+  /* Warning Colors / Caution Colors */
+  --color-warning: rgba(237, 140, 34, 1);
+  --color-warning-alt: rgba(255, 209, 8, 1);
+  --color-warning-light: rgba(255, 180, 0, 0.15);
+
+  /* Danger Colors / Error Colors */
+  --color-danger: rgba(220, 39, 44, 1);
+  --color-danger-alt: rgba(255, 124, 92, 1);
+  --color-danger-light: rgba(255, 124, 92, 0.05);
+
+  /* Accent Colors / Info Colors */
+  --color-accent: rgba(0, 209, 178, 1);
+  --color-accent-light: rgba(0, 209, 178, 0.05);
+
+  /* Neutral Colors / Greys */
+  --color-neutral: rgba(126, 126, 126, 1);
+  --color-neutral-dark: rgba(60, 60, 60, 1);
+  --color-neutral-darker: rgba(38, 38, 38, 1);
+  --color-neutral-light: rgba(174, 189, 209, 1);
+  --color-surface: rgba(255, 255, 255, 1);
+
+  /* Info Colors */
+  /* --color-info: none; */
+  --color-subinfo: rgba(71, 97, 137, 1);
+  /* #476189 */
+
+  /* Border Colors */
+  --color-primary-border: rgb(233, 239, 255);
+  --color-dark-border: rgba(9, 27, 59, 1);
+
+  /* Gradient Colors */
+  --color-gradient-primary: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-primary-light)
+  );
+  --color-gradient-secondary: linear-gradient(
+    135deg,
+    var(--color-secondary),
+    var(--color-secondary-light)
+  );
+
+  /* Transperent Colors */
+  /* --color-primary-transparent: rgba(85, 181, 108, 0); */
+
+  /* === Utility / Misc === */
+  /* --color-test: rgba(63, 104, 178, 1); */
+  --color-custom-primary: rgba(232, 234, 238, 1);
+  --color-custom-warning: rgba(255, 242, 241, 1);
+  --color-custom-secondary: rgba(236, 249, 240, 1);
+  /* Shadow colors  */
+  --color-shadow-primary: rgba(220, 228, 239, 1);
+  --color-shadow-secondary: rgba(220, 228, 239, 1);
+
+  /* Icon Colors */
+  --color-stat-icon-gradient: linear-gradient(0deg, rgb(187 225 196), rgba(22, 59, 124, 0));
+
+  /* Notification Icon Gradients - Light to Full Color Pattern */
+  --color-notification-meter-gradient: linear-gradient(179.43deg, #ffe2e2 -0.52%, #dc272c 100.53%);
+  --color-notification-ticket-gradient: linear-gradient(179.43deg, #e6f2ff -0.52%, #163b7c 100.53%);
+  --color-notification-alert-gradient: linear-gradient(179.43deg, #ffe2e2 -0.52%, #dc272c 100.53%);
+  --color-notification-success-gradient: linear-gradient(
+    179.43deg,
+    #e6ffe6 -0.52%,
+    #22c55e 100.53%
+  );
+  --color-notification-warning-gradient: linear-gradient(
+    179.43deg,
+    #fff4e6 -0.52%,
+    #ed8c22 100.53%
+  );
+  --color-notification-system-gradient: linear-gradient(179.43deg, #f5f5f5 -0.52%, #6b7280 100.53%);
+  --color-notification-default-gradient: linear-gradient(
+    179.43deg,
+    #e6f2ff -0.52%,
+    #163b7c 100.53%
+  );
+
+  /* color white  */
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.skeleton-pulse {
+  background-color: var(--color-primary-lightest);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.dark .skeleton-pulse {
+  background-color: var(--color-primary-dark-light);
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide vertical scrollbar but keep scroll functionality */
+.hide-scrollbar-y {
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* Internet Explorer 10+ */
+}
+
+.hide-scrollbar-y::-webkit-scrollbar {
+  display: none;
+  /* WebKit browsers */
+}
+
+/* Alternative approach using overflow-y: scroll with hidden scrollbar */
+.scroll-y-hidden {
+  overflow-y: scroll;
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* Internet Explorer 10+ */
+}
+
+.scroll-y-hidden::-webkit-scrollbar {
+  width: 0;
+  background: transparent;
+}
+
+/* Table horizontal scroll container */
+.table-scroll-container {
+  min-width: 0 !important;
+  flex-shrink: 0;
+  overflow-x: auto !important;
+  overflow-y: visible;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Ensure table can expand beyond parent containers */
+.table-scroll-container table {
+  min-width: max-content !important;
+  width: max-content !important;
+}
+
+/* Force horizontal scroll for tables with enableHorizontalScroll */
+.overflow-x-auto[style*='maxWidth: 100%'] {
+  overflow-x: auto !important;
+  max-width: 100% !important;
+}
+
+.overflow-x-auto[style*='maxWidth: 100%'] table {
+  min-width: max-content !important;
+  width: max-content !important;
+}
+
+/* Ensure table cells maintain their width when horizontal scroll is enabled */
+.overflow-x-auto[style*='maxWidth: 100%'] th,
+.overflow-x-auto[style*='maxWidth: 100%'] td {
+  white-space: nowrap !important;
+}
+
+/* Force table to expand beyond container when horizontal scroll is enabled */
+.overflow-x-auto[style*='maxWidth: 100%'] table {
+  min-width: max-content !important;
+  width: max-content !important;
+  table-layout: fixed !important;
+}
+
+/* Ensure table container has proper constraints */
+.overflow-x-auto[style*='maxWidth: 100%'] {
+  overflow-x: auto !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+.table-scroll-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.table-scroll-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.table-scroll-container::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.table-scroll-container::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+img {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.icon-filter {
+  filter: brightness(0) saturate(100%) invert(15%) sepia(80%) saturate(1705%) hue-rotate(190deg)
+    brightness(90%) contrast(105%);
+}
+
+.group:hover .group-hover\:icon-filter {
+  filter: brightness(0) saturate(100%) invert(15%) sepia(80%) saturate(1705%) hue-rotate(190deg)
+    brightness(90%) contrast(105%);
+}
+
+.dark .icon-dark-filter {
+  filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(0%) hue-rotate(0deg)
+    brightness(100%) contrast(100%);
+}
+
+/* @layer components {
+
+    .button {
+        font-family: 'Manrope', sans-serif;
+        white-space: nowrap;
+        font-size: 1rem;
+        font-weight: 600;
+        padding: 0.7rem 2rem;
+        border-radius: 2.5rem;
+        cursor: pointer;
+        transition: all var(--ease-in-out) 0.3s;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: none !important;
+        color: white;
+    }
+
+    .button:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+    }
+
+    .button.primary {
+        background: var(--color-secondary);
+        color: white;
+    }
+
+    .button.secondary {
+        background: var(--color-secondary);
+        color: var(--color-primary-50);
+        border: 0.125rem solid var(--color-primary-50);
+    }
+
+    .button.outline {
+        background-color: var(--color-primary-50);
+        color: var(--color-secondary);
+        border: 0.125rem solid var(--color-primary);
+    }
+
+    .button.primarysmall {
+        background: var(--color-primary-600);
+        color: var(--color-primary-50);
+        height: var(--spacing-8);
+        border: 0.125rem solid var(--color-primary-600);
+    }
+
+    .button.success {
+        background-color: var(--color-success);
+        color: var(--color-primary-50);
+    }
+
+    .button.danger {
+        background-color: var(--color-danger);
+        color: var(--color-primary-50);
+        padding: 0 var(--spacing-4);
+        border-radius: var(--radius-full);
+        border: 0.0625rem solid var(--color-danger);
+    }
+
+    .button.warning {
+        background-color: var(--color-warning);
+        color: var(--color-secondary);
+    }
+
+
+    /* .button.primary:hover {
+        background-color: var(--color-primary-50);
+        color: var(--color-primary);
+        border: 0.125rem solid var(--color-primary);
+        transition: all var(--ease-in-out) 0.3s;
+    } */
+
+/* .button.secondary:hover {
+        background-color: var(--color-primary-50);
+        color: var(--color-secondary);
+        border: 0.125rem solid var(--color-secondary);
+        transition: all var(--ease-in-out) 0.3s;
+    } */
+
+/* .button.outline:hover {
+        background-color: var(--color-primary);
+        color: var(--color-primary-50);
+        border: 0.125rem solid var(--color-primary);
+        transition: all var(--ease-in-out) 0.3s;
+    } */
+/* Input Fields */
+/* .input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid #d1d5db;
+    background-color: white;
+    color: #374151;
+    transition: all 0.2s ease;
+}
+
+.input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.input:disabled {
+    color: #9ca3af;
+    background-color: #f9fafb;
+    cursor: not-allowed;
+}
+
+.dark .input {
+    background-color: #1f2937;
+    color: white;
+    border-color: #374151;
+}
+
+.dark .input:focus {
+    border-color: #3b82f6;
+}
+
+/* Textarea */
+.textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+*/
+
+/* Select */
+.select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg fill='gray' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+  padding-right: 2.5rem;
+}
+
+/* Label */
+.label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+}
+
+.dark .label {
+  /* color: #e5e7eb; */
+}
+
+/* Label */
+/* .label {
+        display: block;
+        font-weight: 500;
+        color: var(--color-main);
+    }
+
+    .dark .label {
+        color: white;
+    }    */
+
+/* Gradient Background Classes */
+.bg-gradient-primary {
+  background: var(--color-gradient-primary);
+}
+
+.bg-gradient-secondary {
+  background: var(--color-gradient-secondary);
+}
+
+/* Notification Icon Gradient Classes */
+.notification-icon-meter {
+  background: var(--color-notification-meter-gradient);
+}
+
+.notification-icon-ticket {
+  background: var(--color-notification-ticket-gradient);
+}
+
+.notification-icon-alert {
+  background: var(--color-notification-alert-gradient);
+}
+
+.notification-icon-success {
+  background: var(--color-notification-success-gradient);
+}
+
+.notification-icon-warning {
+  background: var(--color-notification-warning-gradient);
+}
+
+.notification-icon-system {
+  background: var(--color-notification-system-gradient);
+}
+
+.notification-icon-default {
+  background: var(--color-notification-default-gradient);
+}
+
+/* Font utilities */
+.font-manrope {
+  font-family: 'Manrope', sans-serif !important;
+}
+
+/* Force input placeholder color to gray-400 and background to white */
+/* input::placeholder {
+  color: var(--color-neutral) !important;
+  opacity: 1;
+}
+input {
+  background-color: #fff !important;
+}  */
+
+/* Remove browser autofill blue/yellow background for input fields */
+/* input:-webkit-autofill,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #fff inset !important;
+  box-shadow: 0 0 0 1000px #fff inset !important;
+  -webkit-text-fill-color: #111 !important;
+  caret-color: #111 !important;
+  transition: background-color 5000s ease-in-out 0s;
+} */
+
+/* Override Ant Design DatePicker border radius */
+.ant-picker-outlined {
+  border-radius: 1.5rem !important; /* rounded-lg equivalent */
+  padding: 0.25rem 0.8rem !important;
+  width: 100%;
+}
+
+.ant-picker-outlined .ant-picker-input {
+  border-radius: 1.5rem !important;
+  padding: 0.5rem 0.8rem !important;
+}
+
+.ant-picker-outlined .ant-picker-input input {
+  border-radius: 1.5rem !important;
+}
+
+/* HierarchyBuilder Component Styles */
+.hierarchy-builder-wrapper {
+  position: relative;
+  width: 100%;
+  font-family: 'Manrope', sans-serif !important;
+}
+
+.hierarchy-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.hierarchy-tree-node {
+  display: flex;
+  flex-direction: column;
+}
+
+.hierarchy-node-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  min-height: 40px;
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  border-radius: 8px !important;
+  background-color: white !important;
+  margin: 2px 0;
+}
+
+.hierarchy-node-content:hover {
+  background-color: rgba(0, 0, 0, 0.02) !important;
+}
+
+.hierarchy-node-selected {
+  background-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+.hierarchy-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  color: rgba(0, 0, 0, 0.65);
+  transition: color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.hierarchy-switcher:hover {
+  color: rgba(0, 0, 0, 0.85) !important;
+}
+
+.hierarchy-switcher:focus {
+  outline: 2px solid rgba(22, 59, 124, 0.5) !important;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.hierarchy-switcher-placeholder {
+  width: 20px;
+  flex-shrink: 0;
+}
+
+.hierarchy-switcher-icon {
+  font-size: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.hierarchy-node-title {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(0, 0, 0, 0.85);
+  line-height: 1.5;
+}
+
+.hierarchy-node-title:focus {
+  outline: 2px solid rgba(22, 59, 124, 0.5) !important;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.hierarchy-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  background-color: rgba(22, 59, 124, 1) !important;
+  color: white !important;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.hierarchy-context-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  color: rgba(0, 0, 0, 0.65);
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.hierarchy-context-trigger:hover {
+  color: rgba(0, 0, 0, 0.85) !important;
+  background-color: rgba(0, 0, 0, 0.04) !important;
+}
+
+.hierarchy-context-trigger:focus {
+  outline: 2px solid rgba(22, 59, 124, 0.5) !important;
+  outline-offset: 2px;
+}
+
+.hierarchy-context-trigger .anticon {
+  font-size: 16px !important;
+}
+
+.hierarchy-children {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Tree line styles */
+.hierarchy-line-vertical-children {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  background-color: rgba(0, 0, 0, 0.15) !important;
+  z-index: 0;
+  pointer-events: none;
+  bottom: 0;
+}
+
+.hierarchy-line-vertical-children.hierarchy-line-vertical-last {
+  bottom: auto;
+  height: 20px;
+}
+
+.hierarchy-line-horizontal {
+  position: absolute;
+  top: 50%;
+  height: 1px;
+  background-color: rgba(0, 0, 0, 0.15) !important;
+  z-index: 0;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.hierarchy-node-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hierarchy-context-menu {
+  position: fixed;
+  background: white !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  padding: 8px !important;
+  min-width: 180px !important;
+  z-index: 1050 !important;
+  animation: fadeIn 0.15s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hierarchy-menu-item {
+  padding: 12px 16px !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: rgba(0, 0, 0, 0.85) !important;
+  cursor: pointer !important;
+  border-radius: 6px !important;
+  transition: background-color 0.15s ease !important;
+  line-height: 1.5 !important;
+}
+
+.hierarchy-menu-item:hover,
+.hierarchy-menu-item-hovered {
+  background-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+.hierarchy-menu-item:focus {
+  outline: 2px solid rgba(22, 59, 124, 0.5) !important;
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+
+.hierarchy-menu-item-destructive {
+  color: #ff4d4f !important;
+}
+
+.hierarchy-menu-item-destructive:hover,
+.hierarchy-menu-item-destructive.hierarchy-menu-item-hovered {
+  background-color: rgba(255, 77, 79, 0.1) !important;
+}
+
+/* Override Ant Design Tree styles if any are applied */
+.hierarchy-builder-wrapper .ant-tree {
+  background: transparent !important;
+  font-size: 14px !important;
+}
+
+.hierarchy-builder-wrapper .ant-tree-node-content-wrapper {
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.hierarchy-builder-wrapper .ant-tree-node-selected {
+  background: transparent !important;
+}
+
+.hierarchy-builder-wrapper .ant-tree-switcher {
+  width: 20px !important;
+  height: 20px !important;
+  line-height: 20px !important;
+}
+
+.hierarchy-builder-wrapper .ant-tree-iconEle {
+  display: none !important;
+}

@@ -1,0 +1,1120 @@
+{
+  "nextPort": 4281,
+  "deployedApps": {
+    "12345678": {
+      "port": 4227,
+      "deployedAt": "2025-08-16T10:38:59.637Z",
+      "path": "C:\\xampp\\htdocs\\12345678-backend"
+    },
+    "example": {
+      "port": 4256,
+      "deployedAt": "2025-10-28T05:47:34.848Z",
+      "path": "C:\\Users\\User\\Desktop\\Best Infra Work\\Admin Module\\AdminModule_Backend\\temp\\example\\backend\\backend"
+    },
+    "example-app": {
+      "port": 4237,
+      "deployedAt": "2025-08-19T07:59:50.515Z",
+      "path": "C:\\xampp\\htdocs\\example-app-backend"
+    },
+    "madhu": {
+      "port": 4275,
+      "deployedAt": "2025-12-09T11:55:27.704Z",
+      "path": "E:\\BI\\AdminModule\\AdminModule_Backend\\temp\\madhu\\backend"
+    },
+    "test-deployment": {
+      "port": 4005,
+      "deployedAt": "2025-07-19T10:16:41.576Z",
+      "path": "C:\\xampp\\htdocs\\test-deployment-backend"
+    },
+    "syntax-test": {
+      "port": 4006,
+      "deployedAt": "2025-07-19T10:26:01.141Z",
+      "path": "C:\\xampp\\htdocs\\syntax-test-backend"
+    },
+    "sai": {
+      "port": 4040,
+      "deployedAt": "2025-07-22T05:28:38.973Z",
+      "path": "C:\\xampp\\htdocs\\sai-backend"
+    },
+    "pehhh": {
+      "port": 4010,
+      "deployedAt": "2025-07-19T11:18:07.894Z",
+      "path": "C:\\xampp\\htdocs\\pehhh-backend"
+    },
+    "krishna": {
+      "port": 4053,
+      "deployedAt": "2025-07-23T11:36:37.769Z",
+      "path": "C:\\xampp\\htdocs\\krishna-backend"
+    },
+    "pooo": {
+      "port": 4016,
+      "deployedAt": "2025-07-19T12:17:22.266Z",
+      "path": "C:\\xampp\\htdocs\\pooo-backend"
+    },
+    "sandeep": {
+      "port": 4038,
+      "deployedAt": "2025-07-21T12:36:10.746Z",
+      "path": "C:\\xampp\\htdocs\\sandeep-backend"
+    },
+    "priya": {
+      "port": 4247,
+      "deployedAt": "2025-08-29T08:27:13.957Z",
+      "path": "E:\\BI\\AdminModule\\AdminModule_Backend\\temp\\priya\\backend\\backend"
+    },
+    "kiran": {
+      "port": 4024,
+      "deployedAt": "2025-07-21T05:35:09.105Z",
+      "path": "C:\\xampp\\htdocs\\kiran-backend"
+    },
+    "test": {
+      "port": 4187,
+      "deployedAt": "2025-08-12T03:31:59.274Z",
+      "path": "C:\\xampp\\htdocs\\test-backend"
+    },
+    "kittu": {
+      "port": 4039,
+      "deployedAt": "2025-07-22T05:15:52.383Z",
+      "path": "C:\\xampp\\htdocs\\kittu-backend"
+    },
+    "akhil": {
+      "port": 4027,
+      "deployedAt": "2025-07-21T07:17:51.113Z",
+      "path": "C:\\xampp\\htdocs\\akhil-backend"
+    },
+    "dhaya": {
+      "port": 4028,
+      "deployedAt": "2025-07-21T07:31:36.976Z",
+      "path": "C:\\xampp\\htdocs\\dhaya-backend"
+    },
+    "chanduu": {
+      "port": 4029,
+      "deployedAt": "2025-07-21T07:38:32.584Z",
+      "path": "C:\\xampp\\htdocs\\chanduu-backend"
+    },
+    "gunnu": {
+      "port": 4030,
+      "deployedAt": "2025-07-21T07:51:43.069Z",
+      "path": "C:\\xampp\\htdocs\\gunnu-backend"
+    },
+    "nithin": {
+      "port": 4031,
+      "deployedAt": "2025-07-21T07:57:00.782Z",
+      "path": "C:\\xampp\\htdocs\\nithin-backend"
+    },
+    "maa": {
+      "port": 4032,
+      "deployedAt": "2025-07-21T09:49:57.266Z",
+      "path": "C:\\xampp\\htdocs\\maa-backend"
+    },
+    "madhukiran": {
+      "port": 4033,
+      "deployedAt": "2025-07-21T10:27:51.325Z",
+      "path": "C:\\xampp\\htdocs\\madhukiran-backend"
+    },
+    "testttt": {
+      "port": 4034,
+      "deployedAt": "2025-07-21T11:02:45.579Z",
+      "path": "C:\\xampp\\htdocs\\testttt-backend"
+    },
+    "pooja": {
+      "port": 4044,
+      "deployedAt": "2025-07-22T12:33:56.054Z",
+      "path": "C:\\xampp\\htdocs\\pooja-backend"
+    },
+    "raji": {
+      "port": 4036,
+      "deployedAt": "2025-07-21T11:22:03.882Z",
+      "path": "C:\\xampp\\htdocs\\raji-backend"
+    },
+    "lavanya": {
+      "port": 4037,
+      "deployedAt": "2025-07-21T11:36:28.395Z",
+      "path": "C:\\xampp\\htdocs\\lavanya-backend"
+    },
+    "iologin": {
+      "port": 4042,
+      "deployedAt": "2025-07-22T11:19:19.150Z",
+      "path": "C:\\xampp\\htdocs\\iologin-backend"
+    },
+    "asdf": {
+      "port": 4043,
+      "deployedAt": "2025-07-22T19:21:50.067Z",
+      "path": "C:\\xampp\\htdocs\\asdf-backend"
+    },
+    "asamt": {
+      "port": 4044,
+      "deployedAt": "2025-07-22T19:27:00.037Z",
+      "path": "C:\\xampp\\htdocs\\asamt-backend"
+    },
+    "sdpdcl": {
+      "port": 4045,
+      "deployedAt": "2025-07-22T19:34:28.293Z",
+      "path": "C:\\xampp\\htdocs\\sdpdcl-backend"
+    },
+    "aimd": {
+      "port": 4046,
+      "deployedAt": "2025-07-23T07:13:10.918Z",
+      "path": "C:\\xampp\\htdocs\\aimd-backend"
+    },
+    "srinivas": {
+      "port": 4054,
+      "deployedAt": "2025-07-23T11:45:00.331Z",
+      "path": "C:\\xampp\\htdocs\\srinivas-backend"
+    },
+    "surekha": {
+      "port": 4055,
+      "deployedAt": "2025-07-23T12:03:24.244Z",
+      "path": "C:\\xampp\\htdocs\\surekha-backend"
+    },
+    "saiharikiran": {
+      "port": 4056,
+      "deployedAt": "2025-07-23T12:40:03.022Z",
+      "path": "C:\\xampp\\htdocs\\saiharikiran-backend"
+    },
+    "harikiran": {
+      "port": 4057,
+      "deployedAt": "2025-07-23T13:05:33.384Z",
+      "path": "C:\\xampp\\htdocs\\harikiran-backend"
+    },
+    "application": {
+      "port": 4058,
+      "deployedAt": "2025-07-23T14:16:11.888Z",
+      "path": "C:\\xampp\\htdocs\\application-backend"
+    },
+    "application-app": {
+      "port": 4059,
+      "deployedAt": "2025-07-23T14:17:19.018Z",
+      "path": "C:\\xampp\\htdocs\\application-app-backend"
+    },
+    "appname": {
+      "port": 4060,
+      "deployedAt": "2025-07-23T14:28:20.094Z",
+      "path": "C:\\xampp\\htdocs\\appname-backend"
+    },
+    "best-dhaya": {
+      "port": 4061,
+      "deployedAt": "2025-07-23T14:44:46.807Z",
+      "path": "C:\\xampp\\htdocs\\best-dhaya-backend"
+    },
+    "best-infra-apps3": {
+      "port": 4062,
+      "deployedAt": "2025-07-23T17:32:55.230Z",
+      "path": "C:\\xampp\\htdocs\\best-infra-apps3-backend"
+    },
+    "madhu5": {
+      "port": 4228,
+      "deployedAt": "2025-08-26T09:55:52.645Z",
+      "path": "E:\\BI\\AdminModule\\AdminModule_Backend\\temp\\madhu5\\backend\\backend"
+    },
+    "abcdabcdee": {
+      "port": 4064,
+      "deployedAt": "2025-07-24T07:14:00.603Z",
+      "path": "C:\\xampp\\htdocs\\abcdabcdee-backend"
+    },
+    "barre": {
+      "port": 4065,
+      "deployedAt": "2025-07-24T07:24:53.846Z",
+      "path": "C:\\xampp\\htdocs\\barre-backend"
+    },
+    "manager": {
+      "port": 4066,
+      "deployedAt": "2025-07-24T07:52:54.415Z",
+      "path": "C:\\xampp\\htdocs\\manager-backend"
+    },
+    "zxcvb": {
+      "port": 4067,
+      "deployedAt": "2025-07-24T12:03:30.859Z",
+      "path": "C:\\xampp\\htdocs\\zxcvb-backend"
+    },
+    "asdfg": {
+      "port": 4068,
+      "deployedAt": "2025-07-24T12:20:44.356Z",
+      "path": "C:\\xampp\\htdocs\\asdfg-backend"
+    },
+    "trewq": {
+      "port": 4069,
+      "deployedAt": "2025-07-24T13:18:00.578Z",
+      "path": "C:\\xampp\\htdocs\\trewq-backend"
+    },
+    "lkjhg": {
+      "port": 4070,
+      "deployedAt": "2025-07-24T13:46:16.943Z",
+      "path": "C:\\xampp\\htdocs\\lkjhg-backend"
+    },
+    "dfghjk": {
+      "port": 4071,
+      "deployedAt": "2025-07-24T14:27:41.112Z",
+      "path": "C:\\xampp\\htdocs\\dfghjk-backend"
+    },
+    "dtc123": {
+      "port": 4072,
+      "deployedAt": "2025-07-24T14:41:56.052Z",
+      "path": "C:\\xampp\\htdocs\\dtc123-backend"
+    },
+    "tgnpdcl122222": {
+      "port": 4073,
+      "deployedAt": "2025-07-24T17:03:22.400Z",
+      "path": "C:\\xampp\\htdocs\\tgnpdcl122222-backend"
+    },
+    "tgnpdcl007": {
+      "port": 4100,
+      "deployedAt": "2025-07-30T04:22:27.760Z",
+      "path": "C:\\xampp\\htdocs\\tgnpdcl007-backend"
+    },
+    "tgnpdcl1123": {
+      "port": 4075,
+      "deployedAt": "2025-07-24T21:05:20.893Z",
+      "path": "C:\\xampp\\htdocs\\tgnpdcl1123-backend"
+    },
+    "madhu27": {
+      "port": 4076,
+      "deployedAt": "2025-07-28T13:19:09.005Z",
+      "path": "C:\\xampp\\htdocs\\madhu27-backend"
+    },
+    "test-app": {
+      "port": 4077,
+      "deployedAt": "2025-07-28T13:31:35.832Z",
+      "path": "C:\\xampp\\htdocs\\test-app-backend"
+    },
+    "madhu28": {
+      "port": 4078,
+      "deployedAt": "2025-07-28T13:34:05.674Z",
+      "path": "C:\\xampp\\htdocs\\madhu28-backend"
+    },
+    "madhu29": {
+      "port": 4079,
+      "deployedAt": "2025-07-28T13:40:40.426Z",
+      "path": "C:\\xampp\\htdocs\\madhu29-backend"
+    },
+    "madhu30": {
+      "port": 4080,
+      "deployedAt": "2025-07-28T13:49:51.789Z",
+      "path": "C:\\xampp\\htdocs\\madhu30-backend"
+    },
+    "madhu31": {
+      "port": 4081,
+      "deployedAt": "2025-07-28T14:00:13.233Z",
+      "path": "C:\\xampp\\htdocs\\madhu31-backend"
+    },
+    "test-credentials-app": {
+      "port": 4083,
+      "deployedAt": "2025-07-28T14:05:40.280Z",
+      "path": "C:\\xampp\\htdocs\\test-credentials-app-backend"
+    },
+    "madhu32": {
+      "port": 4085,
+      "deployedAt": "2025-07-28T14:07:57.504Z",
+      "path": "C:\\xampp\\htdocs\\madhu32-backend"
+    },
+    "madhu33": {
+      "port": 4087,
+      "deployedAt": "2025-07-28T14:37:30.500Z",
+      "path": "C:\\xampp\\htdocs\\madhu33-backend"
+    },
+    "madhu34": {
+      "port": 4090,
+      "deployedAt": "2025-07-28T17:34:18.707Z",
+      "path": "C:\\xampp\\htdocs\\madhu34-backend"
+    },
+    "madhu35": {
+      "port": 4091,
+      "deployedAt": "2025-07-29T05:04:14.378Z",
+      "path": "C:\\xampp\\htdocs\\madhu35-backend"
+    },
+    "madhu37": {
+      "port": 4092,
+      "deployedAt": "2025-07-29T05:33:09.477Z",
+      "path": "C:\\xampp\\htdocs\\madhu37-backend"
+    },
+    "madhu38": {
+      "port": 4093,
+      "deployedAt": "2025-07-29T10:33:21.941Z",
+      "path": "C:\\xampp\\htdocs\\madhu38-backend"
+    },
+    "madhu39": {
+      "port": 4094,
+      "deployedAt": "2025-07-29T11:07:33.385Z",
+      "path": "C:\\xampp\\htdocs\\madhu39-backend"
+    },
+    "madhu40": {
+      "port": 4095,
+      "deployedAt": "2025-07-29T11:26:55.510Z",
+      "path": "C:\\xampp\\htdocs\\madhu40-backend"
+    },
+    "bottle": {
+      "port": 4204,
+      "deployedAt": "2025-08-21T10:40:53.819Z",
+      "path": "C:\\xampp\\htdocs\\bottle-backend"
+    },
+    "water": {
+      "port": 4097,
+      "deployedAt": "2025-07-29T19:05:48.934Z",
+      "path": "C:\\xampp\\htdocs\\water-backend"
+    },
+    "charge": {
+      "port": 4098,
+      "deployedAt": "2025-07-29T19:11:16.038Z",
+      "path": "C:\\xampp\\htdocs\\charge-backend"
+    },
+    "close": {
+      "port": 4099,
+      "deployedAt": "2025-07-29T19:16:19.950Z",
+      "path": "C:\\xampp\\htdocs\\close-backend"
+    },
+    "test2": {
+      "port": 4100,
+      "deployedAt": "2025-07-31T07:18:05.537Z",
+      "path": "C:\\xampp\\htdocs\\test2-backend"
+    },
+    "test3": {
+      "port": 4101,
+      "deployedAt": "2025-07-31T09:49:11.858Z",
+      "path": "C:\\xampp\\htdocs\\test3-backend"
+    },
+    "test4": {
+      "port": 4102,
+      "deployedAt": "2025-07-31T10:20:06.761Z",
+      "path": "C:\\xampp\\htdocs\\test4-backend"
+    },
+    "test5": {
+      "port": 4103,
+      "deployedAt": "2025-07-31T11:04:53.582Z",
+      "path": "C:\\xampp\\htdocs\\test5-backend"
+    },
+    "akat": {
+      "port": 4104,
+      "deployedAt": "2025-07-31T15:47:48.703Z",
+      "path": "C:\\xampp\\htdocs\\akat-backend"
+    },
+    "brt": {
+      "port": 4105,
+      "deployedAt": "2025-08-02T04:32:30.130Z",
+      "path": "C:\\xampp\\htdocs\\brt-backend"
+    },
+    "mtr": {
+      "port": 4106,
+      "deployedAt": "2025-08-02T05:59:38.264Z",
+      "path": "C:\\xampp\\htdocs\\mtr-backend"
+    },
+    "psdcl": {
+      "port": 4107,
+      "deployedAt": "2025-08-02T06:40:12.822Z",
+      "path": "C:\\xampp\\htdocs\\psdcl-backend"
+    },
+    "psdct": {
+      "port": 4108,
+      "deployedAt": "2025-08-02T06:44:29.798Z",
+      "path": "C:\\xampp\\htdocs\\psdct-backend"
+    },
+    "psdca": {
+      "port": 4109,
+      "deployedAt": "2025-08-02T06:53:08.423Z",
+      "path": "C:\\xampp\\htdocs\\psdca-backend"
+    },
+    "psdcm": {
+      "port": 4110,
+      "deployedAt": "2025-08-02T06:56:55.929Z",
+      "path": "C:\\xampp\\htdocs\\psdcm-backend"
+    },
+    "psdco": {
+      "port": 4111,
+      "deployedAt": "2025-08-02T06:58:57.505Z",
+      "path": "C:\\xampp\\htdocs\\psdco-backend"
+    },
+    "psdcw": {
+      "port": 4112,
+      "deployedAt": "2025-08-02T07:00:45.075Z",
+      "path": "C:\\xampp\\htdocs\\psdcw-backend"
+    },
+    "ade": {
+      "port": 4113,
+      "deployedAt": "2025-08-02T07:04:38.399Z",
+      "path": "C:\\xampp\\htdocs\\ade-backend"
+    },
+    "tnspdcla": {
+      "port": 4114,
+      "deployedAt": "2025-08-02T07:09:26.837Z",
+      "path": "C:\\xampp\\htdocs\\tnspdcla-backend"
+    },
+    "tnspdc": {
+      "port": 4115,
+      "deployedAt": "2025-08-02T07:12:35.084Z",
+      "path": "C:\\xampp\\htdocs\\tnspdc-backend"
+    },
+    "tnspdy": {
+      "port": 4116,
+      "deployedAt": "2025-08-02T07:14:22.271Z",
+      "path": "C:\\xampp\\htdocs\\tnspdy-backend"
+    },
+    "tnspdg": {
+      "port": 4117,
+      "deployedAt": "2025-08-02T07:17:44.979Z",
+      "path": "C:\\xampp\\htdocs\\tnspdg-backend"
+    },
+    "tnspdr": {
+      "port": 4118,
+      "deployedAt": "2025-08-02T07:19:49.209Z",
+      "path": "C:\\xampp\\htdocs\\tnspdr-backend"
+    },
+    "tnspde": {
+      "port": 4119,
+      "deployedAt": "2025-08-02T07:25:54.504Z",
+      "path": "C:\\xampp\\htdocs\\tnspde-backend"
+    },
+    "tnspdh": {
+      "port": 4120,
+      "deployedAt": "2025-08-02T07:28:32.641Z",
+      "path": "C:\\xampp\\htdocs\\tnspdh-backend"
+    },
+    "apnpl": {
+      "port": 4121,
+      "deployedAt": "2025-08-02T07:35:17.242Z",
+      "path": "C:\\xampp\\htdocs\\apnpl-backend"
+    },
+    "apnpla": {
+      "port": 4122,
+      "deployedAt": "2025-08-02T07:45:52.672Z",
+      "path": "C:\\xampp\\htdocs\\apnpla-backend"
+    },
+    "apnplt": {
+      "port": 4123,
+      "deployedAt": "2025-08-02T08:00:30.454Z",
+      "path": "C:\\xampp\\htdocs\\apnplt-backend"
+    },
+    "junio": {
+      "port": 4124,
+      "deployedAt": "2025-08-02T09:29:59.138Z",
+      "path": "C:\\xampp\\htdocs\\junio-backend"
+    },
+    "juniot": {
+      "port": 4125,
+      "deployedAt": "2025-08-02T09:32:22.727Z",
+      "path": "C:\\xampp\\htdocs\\juniot-backend"
+    },
+    "juniop": {
+      "port": 4126,
+      "deployedAt": "2025-08-02T09:40:10.310Z",
+      "path": "C:\\xampp\\htdocs\\juniop-backend"
+    },
+    "junioi": {
+      "port": 4127,
+      "deployedAt": "2025-08-02T09:41:55.300Z",
+      "path": "C:\\xampp\\htdocs\\junioi-backend"
+    },
+    "juniod": {
+      "port": 4128,
+      "deployedAt": "2025-08-02T09:45:39.354Z",
+      "path": "C:\\xampp\\htdocs\\juniod-backend"
+    },
+    "strt": {
+      "port": 4129,
+      "deployedAt": "2025-08-02T10:24:30.155Z",
+      "path": "C:\\xampp\\htdocs\\strt-backend"
+    },
+    "strta": {
+      "port": 4130,
+      "deployedAt": "2025-08-02T10:25:16.167Z",
+      "path": "C:\\xampp\\htdocs\\strta-backend"
+    },
+    "strtar": {
+      "port": 4131,
+      "deployedAt": "2025-08-02T10:26:22.383Z",
+      "path": "C:\\xampp\\htdocs\\strtar-backend"
+    },
+    "star": {
+      "port": 4132,
+      "deployedAt": "2025-08-02T10:28:44.638Z",
+      "path": "C:\\xampp\\htdocs\\star-backend"
+    },
+    "gfd": {
+      "port": 4133,
+      "deployedAt": "2025-08-02T10:30:53.164Z",
+      "path": "C:\\xampp\\htdocs\\gfd-backend"
+    },
+    "gfdr": {
+      "port": 4134,
+      "deployedAt": "2025-08-02T10:39:10.647Z",
+      "path": "C:\\xampp\\htdocs\\gfdr-backend"
+    },
+    "gfdra": {
+      "port": 4135,
+      "deployedAt": "2025-08-02T10:40:43.039Z",
+      "path": "C:\\xampp\\htdocs\\gfdra-backend"
+    },
+    "gtd": {
+      "port": 4136,
+      "deployedAt": "2025-08-02T10:57:20.042Z",
+      "path": "C:\\xampp\\htdocs\\gtd-backend"
+    },
+    "gmi": {
+      "port": 4137,
+      "deployedAt": "2025-08-02T11:00:40.672Z",
+      "path": "C:\\xampp\\htdocs\\gmi-backend"
+    },
+    "gmit": {
+      "port": 4138,
+      "deployedAt": "2025-08-02T11:02:00.079Z",
+      "path": "C:\\xampp\\htdocs\\gmit-backend"
+    },
+    "gmita": {
+      "port": 4139,
+      "deployedAt": "2025-08-02T11:05:35.333Z",
+      "path": "C:\\xampp\\htdocs\\gmita-backend"
+    },
+    "oig": {
+      "port": 4140,
+      "deployedAt": "2025-08-02T11:15:13.563Z",
+      "path": "C:\\xampp\\htdocs\\oig-backend"
+    },
+    "oigp": {
+      "port": 4141,
+      "deployedAt": "2025-08-02T11:24:54.912Z",
+      "path": "C:\\xampp\\htdocs\\oigp-backend"
+    },
+    "koit": {
+      "port": 4142,
+      "deployedAt": "2025-08-02T11:31:29.639Z",
+      "path": "C:\\xampp\\htdocs\\koit-backend"
+    },
+    "koitw": {
+      "port": 4143,
+      "deployedAt": "2025-08-02T11:35:48.316Z",
+      "path": "C:\\xampp\\htdocs\\koitw-backend"
+    },
+    "iuyt": {
+      "port": 4144,
+      "deployedAt": "2025-08-02T11:40:57.731Z",
+      "path": "C:\\xampp\\htdocs\\iuyt-backend"
+    },
+    "smdr": {
+      "port": 4145,
+      "deployedAt": "2025-08-02T11:46:07.778Z",
+      "path": "C:\\xampp\\htdocs\\smdr-backend"
+    },
+    "knbd": {
+      "port": 4146,
+      "deployedAt": "2025-08-04T04:40:48.135Z",
+      "path": "C:\\xampp\\htdocs\\knbd-backend"
+    },
+    "bcd": {
+      "port": 4147,
+      "deployedAt": "2025-08-04T06:38:20.163Z",
+      "path": "C:\\xampp\\htdocs\\bcd-backend"
+    },
+    "katre": {
+      "port": 4149,
+      "deployedAt": "2025-08-05T04:44:25.170Z",
+      "path": "C:\\xampp\\htdocs\\katre-backend"
+    },
+    "akob": {
+      "port": 4150,
+      "deployedAt": "2025-08-05T11:06:42.501Z",
+      "path": "C:\\xampp\\htdocs\\akob-backend"
+    },
+    "kotak": {
+      "port": 4151,
+      "deployedAt": "2025-08-05T11:37:48.073Z",
+      "path": "C:\\xampp\\htdocs\\kotak-backend"
+    },
+    "kskdjsah": {
+      "port": 4153,
+      "deployedAt": "2025-08-06T11:28:46.088Z",
+      "path": "C:\\xampp\\htdocs\\kskdjsah-backend"
+    },
+    "test8": {
+      "port": 4154,
+      "deployedAt": "2025-08-05T04:25:23.862Z",
+      "path": "C:\\xampp\\htdocs\\test8-backend"
+    },
+    "test9": {
+      "port": 4155,
+      "deployedAt": "2025-08-05T04:37:07.651Z",
+      "path": "C:\\xampp\\htdocs\\test9-backend"
+    },
+    "test10": {
+      "port": 4156,
+      "deployedAt": "2025-08-05T07:55:51.115Z",
+      "path": "C:\\xampp\\htdocs\\test10-backend"
+    },
+    "test11": {
+      "port": 4157,
+      "deployedAt": "2025-08-05T10:16:00.385Z",
+      "path": "C:\\xampp\\htdocs\\test11-backend"
+    },
+    "test12": {
+      "port": 4158,
+      "deployedAt": "2025-08-05T10:57:37.604Z",
+      "path": "C:\\xampp\\htdocs\\test12-backend"
+    },
+    "test13": {
+      "port": 4159,
+      "deployedAt": "2025-08-05T14:20:56.510Z",
+      "path": "C:\\xampp\\htdocs\\test13-backend"
+    },
+    "test14": {
+      "port": 4160,
+      "deployedAt": "2025-08-05T14:31:03.206Z",
+      "path": "C:\\xampp\\htdocs\\test14-backend"
+    },
+    "test15": {
+      "port": 4161,
+      "deployedAt": "2025-08-05T14:36:41.467Z",
+      "path": "C:\\xampp\\htdocs\\test15-backend"
+    },
+    "test16": {
+      "port": 4162,
+      "deployedAt": "2025-08-05T15:53:12.419Z",
+      "path": "C:\\xampp\\htdocs\\test16-backend"
+    },
+    "test17": {
+      "port": 4163,
+      "deployedAt": "2025-08-05T16:05:59.199Z",
+      "path": "C:\\xampp\\htdocs\\test17-backend"
+    },
+    "test18": {
+      "port": 4164,
+      "deployedAt": "2025-08-06T06:35:00.622Z",
+      "path": "C:\\xampp\\htdocs\\test18-backend"
+    },
+    "test19": {
+      "port": 4165,
+      "deployedAt": "2025-08-06T07:03:03.318Z",
+      "path": "C:\\xampp\\htdocs\\test19-backend"
+    },
+    "test20": {
+      "port": 4166,
+      "deployedAt": "2025-08-06T10:14:04.389Z",
+      "path": "C:\\xampp\\htdocs\\test20-backend"
+    },
+    "test21": {
+      "port": 4167,
+      "deployedAt": "2025-08-06T10:31:08.664Z",
+      "path": "C:\\xampp\\htdocs\\test21-backend"
+    },
+    "test24": {
+      "port": 4168,
+      "deployedAt": "2025-08-06T11:26:34.223Z",
+      "path": "C:\\xampp\\htdocs\\test24-backend"
+    },
+    "test25": {
+      "port": 4169,
+      "deployedAt": "2025-08-06T11:43:08.903Z",
+      "path": "C:\\xampp\\htdocs\\test25-backend"
+    },
+    "test26": {
+      "port": 4220,
+      "deployedAt": "2025-08-13T04:13:25.579Z",
+      "path": "C:\\xampp\\htdocs\\test26-backend"
+    },
+    "test27": {
+      "port": 4171,
+      "deployedAt": "2025-08-06T11:53:05.208Z",
+      "path": "C:\\xampp\\htdocs\\test27-backend"
+    },
+    "test28": {
+      "port": 4172,
+      "deployedAt": "2025-08-06T11:56:22.651Z",
+      "path": "C:\\xampp\\htdocs\\test28-backend"
+    },
+    "test29": {
+      "port": 4173,
+      "deployedAt": "2025-08-06T11:59:33.452Z",
+      "path": "C:\\xampp\\htdocs\\test29-backend"
+    },
+    "test30": {
+      "port": 4174,
+      "deployedAt": "2025-08-06T12:02:14.211Z",
+      "path": "C:\\xampp\\htdocs\\test30-backend"
+    },
+    "test31": {
+      "port": 4175,
+      "deployedAt": "2025-08-06T12:06:07.865Z",
+      "path": "C:\\xampp\\htdocs\\test31-backend"
+    },
+    "test32": {
+      "port": 4176,
+      "deployedAt": "2025-08-06T12:27:31.765Z",
+      "path": "C:\\xampp\\htdocs\\test32-backend"
+    },
+    "test33": {
+      "port": 4177,
+      "deployedAt": "2025-08-06T12:31:00.278Z",
+      "path": "C:\\xampp\\htdocs\\test33-backend"
+    },
+    "test34": {
+      "port": 4178,
+      "deployedAt": "2025-08-08T06:00:00.877Z",
+      "path": "C:\\xampp\\htdocs\\test34-backend"
+    },
+    "test35": {
+      "port": 4179,
+      "deployedAt": "2025-08-08T07:36:33.219Z",
+      "path": "C:\\xampp\\htdocs\\test35-backend"
+    },
+    "test36": {
+      "port": 4180,
+      "deployedAt": "2025-08-08T12:12:55.486Z",
+      "path": "C:\\xampp\\htdocs\\test36-backend"
+    },
+    "test37": {
+      "port": 4181,
+      "deployedAt": "2025-08-11T04:52:11.927Z",
+      "path": "C:\\xampp\\htdocs\\good-backend"
+    },
+    "charger": {
+      "port": 4212,
+      "deployedAt": "2025-08-21T12:14:03.669Z",
+      "path": "C:\\xampp\\htdocs\\charger-backend"
+    },
+    "test39": {
+      "port": 4183,
+      "deployedAt": "2025-08-08T22:49:16.960Z",
+      "path": "C:\\xampp\\htdocs\\test39-backend"
+    },
+    "test41": {
+      "port": 4184,
+      "deployedAt": "2025-08-09T03:32:02.807Z",
+      "path": "C:\\xampp\\htdocs\\test41-backend"
+    },
+    "test42": {
+      "port": 4185,
+      "deployedAt": "2025-08-11T08:54:12.054Z",
+      "path": "C:\\xampp\\htdocs\\test42-backend"
+    },
+    "testing101": {
+      "port": 4186,
+      "deployedAt": "2025-08-11T11:33:41.435Z",
+      "path": "C:\\xampp\\htdocs\\testing101-backend"
+    },
+    "qwerty1234": {
+      "port": 4188,
+      "deployedAt": "2025-08-12T04:39:30.323Z",
+      "path": "C:\\xampp\\htdocs\\qwerty1234-backend"
+    },
+    "test100": {
+      "port": 4189,
+      "deployedAt": "2025-08-12T07:14:17.785Z",
+      "path": "C:\\xampp\\htdocs\\test100-backend"
+    },
+    "test101": {
+      "port": 4190,
+      "deployedAt": "2025-08-12T17:08:08.091Z",
+      "path": "C:\\xampp\\htdocs\\test45-backend"
+    },
+    "test46": {
+      "port": 4191,
+      "deployedAt": "2025-08-13T05:01:15.424Z",
+      "path": "C:\\xampp\\htdocs\\test46-backend"
+    },
+    "test47": {
+      "port": 4192,
+      "deployedAt": "2025-08-13T05:19:05.257Z",
+      "path": "C:\\xampp\\htdocs\\test47-backend"
+    },
+    "test48": {
+      "port": 4193,
+      "deployedAt": "2025-08-13T05:59:00.061Z",
+      "path": "C:\\xampp\\htdocs\\test48-backend"
+    },
+    "test49": {
+      "port": 4194,
+      "deployedAt": "2025-08-13T06:18:57.130Z",
+      "path": "C:\\xampp\\htdocs\\test49-backend"
+    },
+    "test50": {
+      "port": 4195,
+      "deployedAt": "2025-08-13T16:13:27.639Z",
+      "path": "C:\\xampp\\htdocs\\test50-backend"
+    },
+    "test52": {
+      "port": 4196,
+      "deployedAt": "2025-08-18T04:41:50.691Z",
+      "path": "C:\\xampp\\htdocs\\test52-backend"
+    },
+    "test53": {
+      "port": 4197,
+      "deployedAt": "2025-08-18T05:11:00.353Z",
+      "path": "C:\\xampp\\htdocs\\test53-backend"
+    },
+    "test54": {
+      "port": 4198,
+      "deployedAt": "2025-08-18T06:06:20.778Z",
+      "path": "C:\\xampp\\htdocs\\test54-backend"
+    },
+    "test55": {
+      "port": 4199,
+      "deployedAt": "2025-08-18T06:10:44.341Z",
+      "path": "C:\\xampp\\htdocs\\test55-backend"
+    },
+    "test56": {
+      "port": 4200,
+      "deployedAt": "2025-08-18T06:19:03.735Z",
+      "path": "C:\\xampp\\htdocs\\test56-backend"
+    },
+    "test57": {
+      "port": 4201,
+      "deployedAt": "2025-08-18T10:19:24.313Z",
+      "path": "C:\\xampp\\htdocs\\test57-backend"
+    },
+    "ntpl": {
+      "port": 4254,
+      "deployedAt": "2025-08-29T10:55:02.137Z",
+      "path": "E:\\BI\\AdminModule\\AdminModule_Backend\\temp\\ntpl\\backend\\backend"
+    },
+    "laptop": {
+      "port": 4203,
+      "deployedAt": "2025-08-21T10:13:59.485Z",
+      "path": "C:\\xampp\\htdocs\\laptop-backend"
+    },
+    "book": {
+      "port": 4221,
+      "deployedAt": "2025-08-22T09:05:26.671Z",
+      "path": "C:\\xampp\\htdocs\\book-backend"
+    },
+    "pen": {
+      "port": 4207,
+      "deployedAt": "2025-08-21T10:52:17.924Z",
+      "path": "C:\\xampp\\htdocs\\pen-backend"
+    },
+    "phone": {
+      "port": 4219,
+      "deployedAt": "2025-08-22T07:49:59.944Z",
+      "path": "C:\\xampp\\htdocs\\phone-backend"
+    },
+    "bowl": {
+      "port": 4209,
+      "deployedAt": "2025-08-21T11:28:32.232Z",
+      "path": "C:\\xampp\\htdocs\\bowl-backend"
+    },
+    "glass": {
+      "port": 4210,
+      "deployedAt": "2025-08-21T11:41:03.964Z",
+      "path": "C:\\xampp\\htdocs\\glass-backend"
+    },
+    "mobile": {
+      "port": 4218,
+      "deployedAt": "2025-08-22T07:33:52.341Z",
+      "path": "C:\\xampp\\htdocs\\mobile-backend"
+    },
+    "chair": {
+      "port": 4213,
+      "deployedAt": "2025-08-21T12:23:25.217Z",
+      "path": "C:\\xampp\\htdocs\\chair-backend"
+    },
+    "table": {
+      "port": 4214,
+      "deployedAt": "2025-08-21T12:35:58.539Z",
+      "path": "C:\\xampp\\htdocs\\table-backend"
+    },
+    "bag": {
+      "port": 4215,
+      "deployedAt": "2025-08-21T13:08:20.466Z",
+      "path": "C:\\xampp\\htdocs\\bag-backend"
+    },
+    "spects": {
+      "port": 4216,
+      "deployedAt": "2025-08-21T13:16:57.503Z",
+      "path": "C:\\xampp\\htdocs\\spects-backend"
+    },
+    "bed": {
+      "port": 4217,
+      "deployedAt": "2025-08-21T13:20:58.205Z",
+      "path": "C:\\xampp\\htdocs\\bed-backend"
+    },
+    "cable": {
+      "port": 4220,
+      "deployedAt": "2025-08-22T08:58:47.128Z",
+      "path": "C:\\xampp\\htdocs\\cable-backend"
+    },
+    "sample": {
+      "port": 4222,
+      "deployedAt": "2025-08-22T10:44:01.420Z",
+      "path": "C:\\xampp\\htdocs\\sample-backend"
+    },
+    "cooler": {
+      "port": 4223,
+      "deployedAt": "2025-08-25T06:49:34.343Z",
+      "path": "C:\\xampp\\htdocs\\cooler-backend"
+    },
+    "mummy": {
+      "port": 4224,
+      "deployedAt": "2025-08-25T07:04:36.125Z",
+      "path": "C:\\xampp\\htdocs\\mummy-backend"
+    },
+    "pillow": {
+      "port": 4225,
+      "deployedAt": "2025-08-25T12:13:09.782Z",
+      "path": "C:\\xampp\\htdocs\\pillow-backend"
+    },
+    "door": {
+      "port": 4226,
+      "deployedAt": "2025-08-25T12:23:10.366Z",
+      "path": "C:\\xampp\\htdocs\\door-backend"
+    },
+    "madhu4": {
+      "port": 4227,
+      "deployedAt": "2025-08-26T09:16:24.092Z",
+      "path": "E:\\BI\\AdminModule\\AdminModule_Backend\\temp\\madhu4\\backend\\backend"
+    },
+    "madhu6": {
+      "port": 4229,
+      "deployedAt": "2025-08-26T09:58:50.371Z",
+      "path": "E:\\BI\\AdminModule\\AdminModule_Backend\\temp\\madhu6\\backend\\backend"
+    },
+    "madhu7": {
+      "port": 4230,
+      "deployedAt": "2025-08-26T10:21:20.886Z",
+      "path": "E:\\BI\\AdminModule\\AdminModule_Backend\\temp\\madhu7\\backend\\backend"
+    },
+    "tgnpdcl": {
+      "port": 4249,
+      "deployedAt": "2025-08-29T10:05:38.423Z",
+      "path": "E:\\BI\\AdminModule\\AdminModule_Backend\\temp\\tgnpdcl\\backend\\backend"
+    },
+    "ntpl1": {
+      "port": 4234,
+      "deployedAt": "2025-08-28T07:50:43.715Z",
+      "path": "E:\\BI\\AdminModule\\AdminModule_Backend\\temp\\ntpl1\\backend\\backend"
+    },
+    "chandrika": {
+      "port": 4264,
+      "deployedAt": "2025-10-25T05:43:21.536Z",
+      "path": "C:\\Users\\User\\Desktop\\Best Infra Work\\Admin Module\\AdminModule_Backend\\temp\\chandrika\\backend\\backend"
+    },
+    "chandrika3": {
+      "port": 4236,
+      "deployedAt": "2025-08-28T10:25:19.275Z",
+      "path": "E:\\BI\\AdminModule\\AdminModule_Backend\\temp\\chandrika3\\backend\\backend"
+    },
+    "chandrika4": {
+      "port": 4237,
+      "deployedAt": "2025-08-28T10:32:16.801Z",
+      "path": "E:\\BI\\AdminModule\\AdminModule_Backend\\temp\\chandrika4\\backend\\backend"
+    },
+    "chandrika5": {
+      "port": 4238,
+      "deployedAt": "2025-08-28T10:48:38.872Z",
+      "path": "E:\\BI\\AdminModule\\AdminModule_Backend\\temp\\chandrika5\\backend\\backend"
+    },
+    "chandrika6": {
+      "port": 4239,
+      "deployedAt": "2025-08-28T10:54:18.917Z",
+      "path": "E:\\BI\\AdminModule\\AdminModule_Backend\\temp\\chandrika6\\backend\\backend"
+    },
+    "chandrika7": {
+      "port": 4240,
+      "deployedAt": "2025-08-28T11:21:53.530Z",
+      "path": "E:\\BI\\AdminModule\\AdminModule_Backend\\temp\\chandrika7\\backend\\backend"
+    },
+    "chandrika8": {
+      "port": 4241,
+      "deployedAt": "2025-08-28T11:35:31.096Z",
+      "path": "E:\\BI\\AdminModule\\AdminModule_Backend\\temp\\chandrika8\\backend\\backend"
+    },
+    "chandrika9": {
+      "port": 4242,
+      "deployedAt": "2025-08-28T11:41:16.048Z",
+      "path": "E:\\BI\\AdminModule\\AdminModule_Backend\\temp\\chandrika9\\backend\\backend"
+    },
+    "chandrika10": {
+      "port": 4243,
+      "deployedAt": "2025-08-28T11:49:56.931Z",
+      "path": "E:\\BI\\AdminModule\\AdminModule_Backend\\temp\\chandrika10\\backend\\backend"
+    },
+    "amazon": {
+      "port": 4244,
+      "deployedAt": "2025-08-29T05:52:36.147Z",
+      "path": "E:\\BI\\AdminModule\\AdminModule_Backend\\temp\\amazon\\backend\\backend"
+    },
+    "prime": {
+      "port": 4245,
+      "deployedAt": "2025-08-29T06:04:17.894Z",
+      "path": "E:\\BI\\AdminModule\\AdminModule_Backend\\temp\\prime\\backend\\backend"
+    },
+    "nightt": {
+      "port": 4246,
+      "deployedAt": "2025-08-29T08:02:00.907Z",
+      "path": "C:\\Users\\Pooja\\OneDrive\\Desktop\\AdminBackend\\AdminModule_Backend\\temp\\nightt\\backend\\backend"
+    },
+    "askinggg": {
+      "port": 4251,
+      "deployedAt": "2025-09-01T05:12:33.808Z",
+      "path": "C:\\Users\\Pooja\\OneDrive\\Desktop\\AdminBackend\\AdminModule_Backend\\temp\\askinggg\\backend\\backend"
+    },
+    "gmr-ht": {
+      "port": 4255,
+      "deployedAt": "2025-09-02T06:11:40.191Z",
+      "path": "E:\\BI\\AdminModule\\AdminModule_Backend\\temp\\gmr-ht\\backend\\backend"
+    },
+    "demoapp": {
+      "port": 4259,
+      "deployedAt": "2025-10-31T08:19:18.974Z",
+      "path": "E:\\BI\\AdminModule\\AdminModule_Backend\\temp\\demoapp\\backend\\backend"
+    },
+    "rail": {
+      "port": 4262,
+      "deployedAt": "2025-11-05T05:34:52.808Z",
+      "path": "E:\\BI\\AdminModule\\AdminModule_Backend\\temp\\rail\\backend"
+    },
+    "sing": {
+      "port": 4263,
+      "deployedAt": "2025-11-05T06:55:12.223Z",
+      "path": "E:\\BI\\AdminModule\\AdminModule_Backend\\temp\\sing\\backend"
+    },
+    "commercial8": {
+      "port": 4264,
+      "deployedAt": "2025-11-05T09:21:22.984Z",
+      "path": "D:\\Best Infra Works\\AdminModule_Backend\\temp\\commercial8\\backend"
+    },
+    "commercial9": {
+      "port": 4265,
+      "deployedAt": "2025-11-05T09:33:35.791Z",
+      "path": "D:\\Best Infra Works\\AdminModule_Backend\\temp\\commercial9\\backend"
+    },
+    "qwerty": {
+      "port": 4266,
+      "deployedAt": "2025-11-05T10:08:24.129Z",
+      "path": "D:\\Best Infra Works\\AdminModule_Backend\\temp\\qwerty\\backend"
+    },
+    "qwerty1": {
+      "port": 4267,
+      "deployedAt": "2025-11-05T10:20:04.850Z",
+      "path": "D:\\Best Infra Works\\AdminModule_Backend\\temp\\qwerty1\\backend"
+    },
+    "qwerty2": {
+      "port": 4268,
+      "deployedAt": "2025-11-05T10:22:42.077Z",
+      "path": "D:\\Best Infra Works\\AdminModule_Backend\\temp\\qwerty2\\backend"
+    },
+    "qwerty3": {
+      "port": 4269,
+      "deployedAt": "2025-11-05T10:39:36.847Z",
+      "path": "D:\\Best Infra Works\\AdminModule_Backend\\temp\\qwerty3\\backend"
+    },
+    "qwerty4": {
+      "port": 4270,
+      "deployedAt": "2025-11-05T10:52:07.696Z",
+      "path": "D:\\Best Infra Works\\AdminModule_Backend\\temp\\qwerty4\\backend"
+    },
+    "qwerty5": {
+      "port": 4271,
+      "deployedAt": "2025-11-05T11:09:30.068Z",
+      "path": "D:\\Best Infra Works\\AdminModule_Backend\\temp\\qwerty5\\backend"
+    },
+    "bestinfratest": {
+      "port": 4272,
+      "deployedAt": "2025-11-15T10:35:12.825Z",
+      "path": "C:\\Users\\User\\Desktop\\Best Infra Work\\Admin Module\\AdminModule_Backend\\temp\\bestinfratest\\backend"
+    },
+    "mygate": {
+      "port": 4274,
+      "deployedAt": "2025-12-05T12:49:17.987Z",
+      "path": "E:\\BI\\AdminModule\\AdminModule_Backend\\temp\\mygate\\backend"
+    },
+    "asainsuncity": {
+      "port": 4280,
+      "deployedAt": "2025-12-10T08:23:32.569Z",
+      "path": "E:\\BI\\AdminModule\\AdminModule_Backend\\temp\\asainsuncity\\backend"
+    }
+  }
+}

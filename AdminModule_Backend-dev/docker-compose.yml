@@ -1,0 +1,83 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: admin-module-postgres
+    environment:
+      POSTGRES_DB: admin_module_db
+      POSTGRES_USER: admin_user
+      POSTGRES_PASSWORD: admin_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    networks:
+      - admin-module-network
+
+  # Meter Database
+  meter-postgres:
+    image: postgres:15-alpine
+    container_name: admin-module-meter-postgres
+    environment:
+      POSTGRES_DB: meter_db
+      POSTGRES_USER: meter_user
+      POSTGRES_PASSWORD: meter_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - meter_postgres_data:/var/lib/postgresql/data
+    networks:
+      - admin-module-network
+
+  # Admin Module Backend
+  backend:
+    build: .
+    container_name: admin-module-backend
+    environment:
+      DATABASE_URL: "postgresql://admin_user:admin_password@postgres:5432/admin_module_db"
+      METER_DATABASE_URL: "postgresql://meter_user:meter_password@meter-postgres:5432/meter_db"
+      JWT_SECRET: "your-super-secret-jwt-key-change-in-production"
+      NODE_ENV: "production"
+      PORT: 3001
+    ports:
+      - "3001:3001"
+    depends_on:
+      - postgres
+      - meter-postgres
+    volumes:
+      - ./uploads:/app/uploads
+      - ./logs:/app/logs
+    networks:
+      - admin-module-network
+    restart: unless-stopped
+
+  # Application Backend (Generated App Example)
+  app-backend:
+    build: ./application-backend
+    container_name: admin-module-app-backend
+    environment:
+      DATABASE_URL: "postgresql://admin_user:admin_password@postgres:5432/admin_module_db"
+      JWT_SECRET: "your-super-secret-jwt-key-change-in-production"
+      NODE_ENV: "production"
+      PORT: 4826
+    ports:
+      - "4826:4826"
+    depends_on:
+      - postgres
+    volumes:
+      - ./application-backend/uploads:/app/uploads
+      - ./application-backend/logs:/app/logs
+    networks:
+      - admin-module-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  meter_postgres_data:
+
+networks:
+  admin-module-network:
+    driver: bridge

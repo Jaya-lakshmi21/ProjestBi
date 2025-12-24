@@ -1,0 +1,135 @@
+{
+    // Core editor
+    "editor.formatOnSave": true,
+    "editor.formatOnSaveMode": "file",
+    "editor.formatOnPaste": true,
+    "editor.formatOnType": false,
+    "editor.codeActionsOnSave": {
+        "source.fixAll": "explicit",
+        "source.fixAll.eslint": "explicit"
+    },
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.tabSize": 2,
+    "editor.detectIndentation": false,
+    "editor.trimAutoWhitespace": true,
+    "files.insertFinalNewline": true,
+    "files.trimTrailingWhitespace": true,
+    "files.eol": "\n",
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 1000,
+
+    // Prettier (code formatter)
+    "prettier.printWidth": 100,
+    "prettier.singleQuote": true,
+    "prettier.semi": true,
+    "prettier.trailingComma": "es5",
+    "prettier.tabWidth": 2,
+    "prettier.useTabs": false,
+    "prettier.endOfLine": "lf",
+    "prettier.requireConfig": false,
+
+    // ESLint
+    "eslint.alwaysShowStatus": true,
+    "eslint.validate": [
+        "javascript",
+        "javascriptreact",
+        "typescript",
+        "typescriptreact",
+        "vue",
+        "svelte"
+    ],
+    "eslint.format.enable": true,
+    "eslint.run": "onSave",
+
+    // EditorConfig fallback behavior (helps when editorconfig is present)
+    "editor.formatOnPaste": false,
+
+    // Tailwind CSS IntelliSense
+    "tailwindCSS.includeLanguages": {
+        "plaintext": "html",
+        "javascript": "javascript",
+        "javascriptreact": "javascriptreact",
+        "typescript": "typescript",
+        "typescriptreact": "typescriptreact"
+    },
+    "tailwindCSS.emmetCompletions": true,
+    "tailwindCSS.experimental.classRegex": [
+        "class\\s*=\\s*\"([^\"]*)\"",
+        "className\\s*=\\s*\"([^\"]*)\"",
+        "tw`([^`]*)`",
+        "clsx\\(([^)]*)\\)"
+    ],
+    "tailwindCSS.validate": true,
+
+    // TypeScript / editor integration
+    "typescript.format.enable": true,
+    "typescript.preferences.importModuleSpecifier": "relative",
+    "typescript.updateImportsOnFileMove.enabled": "always",
+    "javascript.updateImportsOnFileMove.enabled": "always",
+
+    // GitLens — Git superpowers
+    "gitlens.currentLine.enabled": true,
+    "gitlens.hovers.enabled": true,
+    "gitlens.codeLens.recentChange.enabled": true,
+    "gitlens.blame.line.enabled": true,
+    "gitlens.views.repositories.showBranchComparison": true,
+
+    // Testing (general; works with Test Explorer / runners)
+    "testing.automaticallyOpenPeekView": "never",
+    "testing.autoRun": {
+        "watch": false
+    },
+    "testing.showInlineError": true,
+
+    // REST Client
+    "rest-client.previewResponseInUntitledDocument": true,
+    "rest-client.globalEnvironmentVariables": {},
+    "rest-client.timeoutinmilliseconds": 60000,
+    "rest-client.showResponseInDifferentTab": false,
+
+    // Docker (editor-level helpful preferences)
+    "docker.notifications.showWelcome": false,
+    "docker.dockerComposeBuildOnSave": false,
+
+    // Prisma (language server + formatting defaults)
+    // The official Prisma extension reads settings automatically; keep format on save enabled.
+    "prisma.format": {
+        "previewFeatures": false
+    },
+
+    // Jest / Playwright runner friendly defaults (best-effort generic)
+    // Many runners use the VS Code Testing API — the below are safe editor-level settings.
+    "jest.autoRun": {
+        "watch": false,
+        "onSave": "test-file"
+    },
+    "playwright.showInlineTrace": false,
+
+    // Git
+    "git.enableSmartCommit": true,
+    "git.confirmSync": false,
+
+    // Workspace recommendations (optional, not settings)
+    "extensions.ignoreRecommendations": false,
+
+    // Workspace-specific file associations / language mapping
+    "files.associations": {
+        "*.env": "env",
+        ".eslintrc": "jsonc",
+        ".prettierrc": "jsonc"
+    },
+
+    // Formatting overrides per-language
+    "[javascript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[javascriptreact]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[typescript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[typescriptreact]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    }
+}
